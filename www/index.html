@@ -77,17 +77,67 @@ body{background:#171914;color:#e8dfc9}
 .eventchoice{background:#302d23;border-color:#64583f}.eventchoice .btn{width:100%;margin-top:7px}
 .eventchoice .btn:disabled{opacity:.42;cursor:not-allowed}
 [data-tab="governance"] i{color:#d7bd82}
+
+/* CROWN — immersive grand-strategy game shell */
+:root{--bg:#11130f;--p:#25251d;--p2:#302e23;--line:#756342;--txt:#eee3c9;--muted:#b7aa8d;--gold:#d5b875;--green:#91a477;--red:#bd7969}
+html{background:#11130f}body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3b3426 0,#1b1c16 42%,#10120f 100%);color:var(--txt)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:repeating-linear-gradient(0deg,transparent 0 5px,#b6a27610 6px),radial-gradient(ellipse at 50% 30%,transparent 35%,#000 100%);z-index:0}
+.app{position:relative;z-index:1;max-width:1500px;margin:auto;padding:16px 22px 60px}
+.game-hud{display:grid;grid-template-columns:220px minmax(180px,1fr) auto;gap:14px;align-items:center;padding:15px 18px;background:linear-gradient(180deg,#373226,#211f19);border:1px solid #a48a56;border-radius:5px;box-shadow:0 4px 0 #090a08,0 9px 24px #0008;position:relative}
+.game-hud:before,.game-hud:after{content:"✦";position:absolute;color:#d9bd7d;font-size:13px;top:7px}.game-hud:before{left:9px}.game-hud:after{right:9px}
+.game-brand{display:flex;align-items:center;gap:12px}.game-crest{width:55px;height:62px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);background:linear-gradient(145deg,#8b7042,#3a3021);border:1px solid #d5b875;color:#f4dfaa;font-size:32px;text-shadow:0 2px #332719}
+.game-title{font-family:Georgia,serif;font-size:25px;letter-spacing:5px;color:#e5ca8c;text-shadow:0 2px #090a08}.game-subtitle{font-size:10px;color:#b9a982;margin-top:3px}
+.realm-banner{text-align:center;border-right:1px solid #796746;border-left:1px solid #796746;padding:2px 15px;display:flex;flex-direction:column;gap:3px}.banner-kicker{font-size:10px;color:#c5a96f}.realm-banner strong{font-size:17px;color:#f0e2c1}.realm-banner small{font-size:10px;color:#9eaa83}
+.game-clock{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.date-block{display:flex;flex-direction:column;gap:3px;text-align:center;padding:0 8px}.date-block b{font-size:12px;color:#f0dfb8}.date-block small{font-size:10px;color:#b9ad91}
+.hud-icon,.turn-button,.game-clock .speed button{font:inherit;color:#eee2c5;border:1px solid #88734c;background:#3b3527;border-radius:4px;padding:8px 10px}.hud-icon{font-size:17px}.turn-button{background:#78603a;color:#fff0c8;border-color:#c4a66a;font-size:11px}.turn-button b{margin-right:5px}
+.game-clock .speed{display:flex;gap:3px}.game-clock .speed button{padding:7px 8px;font-size:10px}.game-clock .speed button.active{background:#9b7944;border-color:#e1c47f;color:#fff5d8}
+.resource-ribbon{grid-column:1/-1;display:flex;align-items:stretch;justify-content:space-between;gap:0;border-top:1px solid #6c5a3d;padding-top:10px;margin-top:2px;flex-wrap:wrap}
+.resource-ribbon span{min-width:72px;display:grid;grid-template-columns:auto 1fr;column-gap:5px;align-items:center;padding:2px 10px;border-left:1px solid #514735;color:#d8c28e;font-size:13px}
+.resource-ribbon span:first-child{padding-right:0}.resource-ribbon span:last-child{border:0}
+.resource-ribbon small{font-size:9px;color:#b9ad91}.resource-ribbon b{font-size:13px;color:#f0dfb8;font-weight:700}.resource-ribbon em{grid-column:2;font-style:normal;font-size:8px;color:#968b73;white-space:nowrap}
+.game-menu{position:relative;display:flex;align-items:stretch;gap:5px;margin:17px 0 12px;padding:7px;background:linear-gradient(180deg,#343025,#211f19);border:1px solid #8e754a;border-radius:5px;box-shadow:0 4px 0 #090a08,0 8px 18px #0006;overflow-x:auto}
+.menu-caption{display:flex;align-items:center;padding:0 13px;color:#c6a96c;font-size:10px;white-space:nowrap;border-left:1px solid #68583d}
+.game-menu button{min-width:104px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:3px;background:transparent;color:#c8bea5;font:inherit;font-size:11px;white-space:nowrap;cursor:pointer}
+.game-menu button i{font-style:normal;font-size:18px;color:#d2b477}.game-menu button.active{background:linear-gradient(180deg,#6e5938,#403522);border-color:#b89a5e;color:#fff0ca;box-shadow:inset 0 1px #fff3,0 2px 5px #0006}.game-menu button.active i{color:#ffe0a0}
+.game-menu button:hover:not(.active){background:#ffffff0b;border-color:#68583d}.game-menu .menu-spacer{flex:1;min-width:8px}.game-menu .save-game{min-width:auto;border-right:1px solid #68583d;border-radius:0;color:#d8c28e}
+.game-divider{display:flex;align-items:center;gap:12px;color:#b99a5c;margin:8px 0 13px}.game-divider:before,.game-divider:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#756342,transparent);flex:1}
+#screen{position:relative;z-index:1;gap:14px}.panel{border-radius:5px!important;border:1px solid #756342!important;background:linear-gradient(145deg,#29281f,#1c1d17)!important;box-shadow:0 4px 0 #0b0c09,0 10px 24px #0005!important;padding:17px}
+.panelhead{padding-bottom:10px;border-bottom:1px solid #5b5038}.eyebrow{color:#d2b477!important;letter-spacing:1.5px}.card{border-radius:4px!important;background:#333025!important;border-color:#685a3e!important}.card strong{color:#e1c27e!important}
+.action,.eventchoice,.province-stat{border-radius:4px!important}.action{background:#353126!important;border-color:#6b5b3e!important}.action:hover{background:#48402e!important}
+.bar{border-radius:2px!important}.bar i{background:linear-gradient(90deg,#78865c,#c3ad70)!important}
+.game-modal{border-radius:5px!important;background:#29281f!important;border-color:#b0935a!important}
+.toast{z-index:80}
+@media(max-width:900px){.app{padding:10px 10px 45px}.game-hud{grid-template-columns:1fr auto}.realm-banner{display:none}.resource-ribbon{justify-content:flex-start}.resource-ribbon span{min-width:65px;padding:2px 7px}.menu-caption{display:none}.game-menu{margin:10px 0;padding:5px}.game-menu button{min-width:95px;padding:9px 10px}.game-menu .menu-spacer{display:none}}
+@media(max-width:560px){.game-hud{grid-template-columns:1fr;gap:9px;padding:13px}.game-brand{justify-content:center}.game-clock{justify-content:center}.resource-ribbon{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.resource-ribbon span{border:0;border-bottom:1px solid #514735;min-width:0;padding:5px}.game-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.game-menu button{min-width:0;flex-direction:column;gap:3px;padding:8px 3px;font-size:9px}.game-menu button i{font-size:17px}.game-menu .save-game{border-right:0;border-top:1px solid #68583d;grid-column:span 4;flex-direction:row}.app{padding-bottom:25px}}
 </style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="crest">♜</div><div><b>CROWN</b><br><small>شبیه‌ساز پادشاهی · نسخه ۰.۲</small></div></div><div class="clock"><div><b id="date">روز ۱ · بهار · سال ۱</b><br><small id="time">۰۸:۰۰</small></div><button id="pause">Ⅱ</button><button id="nextDay" class="btn primary">روز بعد ⏭</button><div class="speed"><button class="active" data-speed="1">۱×</button><button data-speed="2">۲×</button><button data-speed="4">۴×</button><button data-speed="8">۸×</button></div></div></header>
-<section class="intro"><div><p class="eyebrow">گزارش سلطنتی</p><h1>پادشاهی تو، داستان تو</h1><small>هر تصمیم، پیامدی برای خزانه، مردم و جایگاه سلطنت دارد.</small></div><span class="status" id="status">● در حال اجرا</span></section>
-<section class="grid">
-<article class="card"><span>خزانه</span><strong id="gold">۲٬۴۵۰</strong><small id="goldFlow">تراز روزانه</small></article>
-<article class="card"><span>ذخیره غذا</span><strong id="food">۱٬۸۰۰</strong><small id="foodFlow">تراز روزانه</small></article>
-<article class="card"><span>جمعیت</span><strong id="pop">۲۴٬۵۰۰</strong><small>نفر</small></article>
-<article class="card"><span>ثبات حکومت</span><strong id="stable">۷۶٪</strong><small id="legitimacy">مشروعیت ۷۰٪</small></article></section>
-<div class="substats"><span class="pill">🪵 چوب: <b id="wood">۴۲۰</b></span><span class="pill">🪨 سنگ: <b id="stone">۳۲۰</b></span><span class="pill">⛓ آهن: <b id="iron">۱۶۰</b></span><span class="pill">📚 دانش: <b id="knowledge">۰</b></span><span class="pill">⭐ نفوذ: <b id="influence">۵۰</b></span></div>
+<header class="game-hud">
+ <div class="game-brand"><div class="game-crest">♜</div><div><div class="game-title">CROWN</div><div class="game-subtitle">فرمانروایی · عصر پادشاهان</div></div></div>
+ <div class="realm-banner"><span class="banner-kicker">قلمرو آذرنشان</span><strong>پادشاهی تو، داستان تو</strong><small id="status">● در حال اجرا</small></div>
+ <div class="game-clock"><div class="date-block"><b id="date">روز ۱ · بهار · سال ۱</b><small id="time">۰۸:۰۰</small></div><button id="pause" class="hud-icon" aria-label="توقف">Ⅱ</button><button id="nextDay" class="turn-button">پایان روز <b>⏭</b></button><div class="speed"><button class="active" data-speed="1">۱×</button><button data-speed="2">۲×</button><button data-speed="4">۴×</button><button data-speed="8">۸×</button></div></div>
+ <div class="resource-ribbon">
+  <span>♛ <small>خزانه</small><b id="gold">۲٬۴۵۰</b><em id="goldFlow">تراز روزانه</em></span>
+  <span>🌾 <small>آذوقه</small><b id="food">۱٬۸۰۰</b><em id="foodFlow">سیاست جیره</em></span>
+  <span>♟ <small>جمعیت</small><b id="pop">۲۴٬۵۰۰</b><em>نفر</em></span>
+  <span>⚖ <small>ثبات</small><b id="stable">۷۶٪</b><em id="legitimacy">مشروعیت ۷۰٪</em></span>
+  <span>🪵 <small>چوب</small><b id="wood">۴۲۰</b></span><span>◆ <small>سنگ</small><b id="stone">۳۲۰</b></span><span>⛓ <small>آهن</small><b id="iron">۱۶۰</b></span><span>✦ <small>دانش</small><b id="knowledge">۰</b></span><span>♜ <small>نفوذ</small><b id="influence">۵۰</b></span>
+ </div>
+</header>
+<nav class="nav game-menu">
+ <div class="menu-caption">فرمان‌های پادشاهی</div>
+ <button data-tab="realm" class="active"><i>♜</i><span>نقشه قلمرو</span></button>
+ <button data-tab="economy"><i>◈</i><span>خزانه و اقتصاد</span></button>
+ <button data-tab="politics"><i>⚖</i><span>شورای سیاست</span></button>
+ <button data-tab="diplomacy"><i>✉</i><span>دربار همسایگان</span></button>
+ <button data-tab="research"><i>⌘</i><span>دانش و پیشرفت</span></button>
+ <button data-tab="council"><i>♟</i><span>مجلس دربار</span></button>
+ <button data-tab="governance"><i>⚜</i><span>تاج‌وتخت</span></button>
+ <button data-tab="chronicle"><i>▤</i><span>سال‌نامه</span></button>
+ <span class="menu-spacer"></span><button id="save" class="save-game"><i>⬇</i><span>ذخیره پادشاهی</span></button>
+</nav>
+<div class="game-divider"><span>✦</span></div>
 <main id="screen" class="layout"></main></div><div id="modal-root"></div>
-<nav class="nav"><div class="nav-title"><div class="nav-crest">♜</div><div><b>CROWN</b><small>فرمانروایی</small></div></div><div class="nav-group">مدیریت قلمرو</div><button data-tab="realm" class="active"><i>♜</i><span>قلمرو</span></button><button data-tab="economy"><i>◈</i><span>اقتصاد</span></button><button data-tab="politics"><i>⚖</i><span>سیاست</span></button><div class="nav-group">جهان و پیشرفت</div><button data-tab="diplomacy"><i>✉</i><span>دیپلماسی</span></button><button data-tab="research"><i>⌘</i><span>پژوهش</span></button><button data-tab="council"><i>♟</i><span>دربار</span></button><button data-tab="governance"><i>⚜</i><span>حکومت</span></button><button data-tab="chronicle"><i>▤</i><span>سال‌نامه</span></button><div class="nav-spacer"></div><button id="save"><i>⬇</i><span>ذخیره بازی</span></button><div class="nav-foot">نسخه ۰.۴ · گسترش نظام حکومتی</div></nav><div id="toast" class="toast"></div>
+<div id="toast" class="toast"></div>
+<nav class="nav"><div class="nav-title"><div class="nav-crest">♜</div><div><b>CROWN</b><small>فرمانروایی</small></div></div><div class="nav-group">مدیریت قلمرو</div><button data-tab="realm" class="active"><i>♜</i><span>قلمرو</span></button><button data-tab="economy"><i>◈</i><span>اقتصاد</span></button><button data-tab="politics"><i>⚖</i><span>سیاست</span></button><div class="nav-group">جهان و پیشرفت</div><button data-tab="diplomacy"><i>✉</i><span>دیپلماسی</span></button><button data-tab="research"><i>⌘</i><span>پژوهش</span></button><button data-tab="council"><i>♟</i><span>دربار</span></button><button data-tab="governance"><i>⚜</i><span>حکومت</span></button><button data-tab="chronicle"><i>▤</i><span>سال‌نامه</span></button><div class="nav-spacer"></div><button id="save"><i>⬇</i><span>ذخیره بازی</span></button><div class="nav-foot">نسخه ۰.۵ · رابط کاربری بازی</div></nav><div id="toast" class="toast"></div>
 <script>
 const $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(Math.floor(n));const seasons=['بهار','تابستان','پاییز','زمستان'];
 const fresh=()=>({day:1,month:0,year:1,hour:8,min:0,run:true,speed:1,tab:'realm',gold:2450,food:1800,pop:24500,stable:76,legitimacy:70,wood:420,stone:320,iron:160,knowledge:0,influence:50,tax:1,foodPolicy:'normal',law:'feudal',orders:[],events:[],research:null,tech:{agri:0,admin:0,commerce:0,education:0},regions:[{name:'پایتخت',kind:'اداری',pop:8500,dev:3,loyalty:78,food:2,gold:12,buildings:['دیوان مرکزی']},{name:'شمال',kind:'معدنی',pop:5200,dev:2,loyalty:69,food:1,gold:4,buildings:['معدن کوچک']},{name:'جنوب',kind:'کشاورزی',pop:6800,dev:2,loyalty:82,food:13,gold:3,buildings:['مزارع']},{name:'شرق',kind:'تجاری',pop:4000,dev:2,loyalty:72,food:2,gold:8,buildings:['کاروان‌سرا']}],countries:[{name:'آرمان',relation:25,power:62,status:'مستقل',trade:false,trust:40},{name:'وِهران',relation:-15,power:78,status:'رقیب',trade:false,trust:25},{name:'سوران',relation:45,power:44,status:'دوست',trade:true,trust:66},{name:'دالوند',relation:5,power:55,status:'مستقل',trade:false,trust:38}],factions:[{name:'اشراف',support:62,grievance:34,desc:'زمین‌داران و خاندان‌های بانفوذ'},{name:'بازرگانان',support:58,grievance:28,desc:'صاحبان بازار و کاروان‌ها'},{name:'کشاورزان',support:71,grievance:22,desc:'روستاییان و تولیدکنندگان غذا'},{name:'روحانیون',support:66,grievance:25,desc:'نهادهای مذهبی و آموزشی'}],advisors:[{name:'اردوان مهر',role:'خزانه‌دار',skill:82,loyalty:88,job:'economy'},{name:'رادمان سپه',role:'فرماندار شمال',skill:74,loyalty:74,job:'north'},{name:'مهرافروز',role:'فرستاده ارشد',skill:79,loyalty:65,job:'diplomacy'},{name:'سورن دادگر',role:'قاضی اعظم',skill:68,loyalty:81,job:'justice'},{name:'ویهان',role:'دانشمند دربار',skill:85,loyalty:77,job:'research'}],stats:{days:0,events:0,buildings:0,agreements:0},government:'feudal',prestige:35,dynasty:{house:'آذرنشان',ruler:'شاه آرمان',heir:'شاهزاده مهراد',heirTrust:65,succession:'eldest'},edicts:{roads:false,granary:false,academy:false},missions:{treasury:false,loyalty:false,learning:false}});
