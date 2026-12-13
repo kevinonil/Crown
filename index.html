@@ -109,6 +109,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 .toast{z-index:80}
 @media(max-width:900px){.app{padding:10px 10px 45px}.game-hud{grid-template-columns:1fr auto}.realm-banner{display:none}.resource-ribbon{justify-content:flex-start}.resource-ribbon span{min-width:65px;padding:2px 7px}.menu-caption{display:none}.game-menu{margin:10px 0;padding:5px}.game-menu button{min-width:95px;padding:9px 10px}.game-menu .menu-spacer{display:none}}
 @media(max-width:560px){.game-hud{grid-template-columns:1fr;gap:9px;padding:13px}.game-brand{justify-content:center}.game-clock{justify-content:center}.resource-ribbon{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.resource-ribbon span{border:0;border-bottom:1px solid #514735;min-width:0;padding:5px}.game-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.game-menu button{min-width:0;flex-direction:column;gap:3px;padding:8px 3px;font-size:9px}.game-menu button i{font-size:17px}.game-menu .save-game{border-right:0;border-top:1px solid #68583d;grid-column:span 4;flex-direction:row}.app{padding-bottom:25px}}
+
+/* Reset the former fixed application sidebar rules completely */
+.game-menu{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;flex-direction:row!important;justify-content:flex-start!important;align-items:stretch!important;z-index:12!important}
+.game-menu button{width:auto!important;height:auto!important;flex-direction:row!important;flex:none!important}
+@media(max-width:560px){.game-menu button{flex-direction:column!important}}
 </style></head><body><div class="app">
 <header class="game-hud">
  <div class="game-brand"><div class="game-crest">♜</div><div><div class="game-title">CROWN</div><div class="game-subtitle">فرمانروایی · عصر پادشاهان</div></div></div>
