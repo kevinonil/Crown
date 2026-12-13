@@ -150,7 +150,7 @@ function bind(s,render,toast,log){
   render();
  });
 }
-function calcProfit(s,r){const price=s.systems.market.prices[r.good]||GOODS[r.good].base;return Math.max(8,Math.round(price*r.amount*.32*(1+r.level*.12)));}
+function calcProfit(s,r){const price=s.systems.market.prices[r.good]||GOODS[r.good].base;return Math.max(8,Math.round(price*r.amount*.32*(1+r.level*.12)*(s.systems.tech.banks?1.18:1)));}
 function daily(s,log){
  const z=s.systems;z.turn++;
  z.neighbors.forEach((n,i)=>{if(s.countries&&s.countries[i]){n.relation=s.countries[i].relation;n.trust=s.countries[i].trust;n.trade=s.countries[i].trade;}});
@@ -320,6 +320,28 @@ daily=function(s,log){
   log("پروژه تکمیل شد",b.name+" در "+p.name+" آماده بهره‌برداری است.");
   return false;
  });
+ const tech=z.tech;
+ if(tech.irrigation)s.food+=1;
+ if(tech.mills)s.food+=2;
+ if(tech.ledger)s.gold+=2;
+ if(tech.bureau)s.stable=clamp(s.stable+.05,0,100);
+ if(tech.law)z.provinces.forEach(p=>p.unrest=clamp(p.unrest-.12,0,100));
+ if(tech.caravan)z.routes.forEach(r=>r.risk=clamp(r.risk-.05,3,35));
+ if(tech.weights)z.market.reputation=clamp(z.market.reputation+.06,0,100);
+ if(tech.schools)s.knowledge+=1;
+ if(tech.medicine)z.provinces.forEach(p=>p.prosperity=clamp(p.prosperity+.035,0,100));
+ if(tech.archives){s.influence+=.2;s.prestige+=.05;}
+ const app=z.court.appointments||{};
+ const advisor=role=>{const a=s.advisors[app[role]||0];return a?Math.max(0,(a.skill-50)/30)*(a.loyalty/100):0;};
+ s.gold+=advisor("treasurer")*.8;
+ z.provinces.forEach(p=>{p.prosperity=clamp(p.prosperity+advisor("steward")*.025,0,100);p.unrest=clamp(p.unrest-advisor("judge")*.08,0,100);});
+ s.knowledge+=advisor("scholar")*.45;
+ if(z.turn%10===0)z.neighbors.forEach((n,i)=>{n.relation=clamp(n.relation+advisor("envoy")*.35,-100,100);n.trust=clamp(n.trust+advisor("envoy")*.25,0,100);if(s.countries&&s.countries[i]){s.countries[i].relation=n.relation;s.countries[i].trust=n.trust;}});
+ const pressure=z.houses.reduce((v,h)=>v+Math.max(0,50-h.loyalty)*.018+Math.max(0,h.ambition-70)*.012,0);
+ const harmony=z.houses.reduce((v,h)=>v+h.loyalty,0)/Math.max(1,z.houses.length);
+ s.stable=clamp(s.stable-pressure+(harmony>75?.035:0),0,100);
+ s.legitimacy=clamp(s.legitimacy-pressure*.22,0,100);
+ z.houses.forEach(h=>{h.loyalty=clamp(h.loyalty+(s.stable>70?.025:s.stable<40?-.05:0),0,100);});
 };
 
 
