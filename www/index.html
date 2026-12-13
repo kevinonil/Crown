@@ -405,6 +405,7 @@ render=function(){
   document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===S.tab));
   $("#screen").innerHTML=CrownSystems.tabHtml(S,S.tab);
   CrownSystems.bind(S,render,toast,log);
+  if(S.systems.crisis&&S.tab!=="crises"){$("#screen").insertAdjacentHTML("afterbegin",'<div class="crisis-alert"><span>⚠ بحران سلطنتی: '+S.systems.crisis.title+'</span><button id="openCrisis">بررسی و تصمیم‌گیری</button></div>');$("#openCrisis").onclick=()=>{S.tab="crises";render()};}
  }else{
   crownLegacyRender();
   if(S.tab==="diplomacy"){
