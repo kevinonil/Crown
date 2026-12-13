@@ -1,1 +1,13 @@
-
+name: CROWN repository check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm repository checkout
+        uses: actions/checkout@v4
+      - name: Confirm web entry point
+        run: test -s index.html
