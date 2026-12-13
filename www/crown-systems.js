@@ -260,7 +260,11 @@ ensure=function(s){
     s.systems.provinces.push({id,name:p.name,terrain:p.terrain,specialty:p.specialty,prosperity:p.prosperity,unrest:r.unrest,stocks:r.stocks,buildings:r.buildings,buildingTypes:[],tax:1,governor:null,investment:0});
    }
   });
-  s.systems.provinces.forEach(p=>{p.buildingTypes=p.buildingTypes||[]});
+  s.systems.provinces=s.regions.map((r,i)=>{
+   r.id=r.id||("province_migration_"+i);r.prosperity=r.prosperity===undefined?60:r.prosperity;r.unrest=r.unrest===undefined?100-r.loyalty:r.unrest;r.terrain=r.terrain||"دشت";r.specialty=r.specialty||"grain";r.stocks=r.stocks||{grain:100,timber:25,stone:20,iron:10};r.buildings=r.buildings||[];
+   const p=s.systems.provinces[i]||{};
+   return Object.assign(p,{id:r.id,name:r.name,terrain:r.terrain,specialty:r.specialty,prosperity:p.prosperity===undefined?r.prosperity:p.prosperity,unrest:p.unrest===undefined?r.unrest:p.unrest,stocks:p.stocks||r.stocks,buildings:p.buildings||r.buildings,buildingTypes:p.buildingTypes||[],tax:p.tax||1,governor:p.governor||null,investment:p.investment||0});
+  });
  }
  return out;
 };
