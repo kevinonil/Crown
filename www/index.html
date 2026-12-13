@@ -395,7 +395,7 @@ try{let v=JSON.parse((localStorage.getItem('crown-save-v3')||localStorage.getIte
 CrownSystems.ensure(S);
 S.dynasty.transitions=S.dynasty.transitions||0;S.dynasty.reignDays=S.dynasty.reignDays||0;S.dynasty.rulerAge=S.dynasty.rulerAge||46;S.dynasty.heirAge=S.dynasty.heirAge||22;
 const crownLegacyDaily=daily;
-daily=function(){crownLegacyDaily();CrownSystems.daily(S,log);S.dynasty.reignDays++;if(S.dynasty.reignDays%365===0){S.dynasty.rulerAge++;S.dynasty.heirAge++;}};
+daily=function(){crownLegacyDaily();CrownSystems.daily(S,log);S.dynasty.reignDays++;if(S.dynasty.reignDays%365===0){S.dynasty.rulerAge++;S.dynasty.heirAge++;}if(S.day%5===0){try{localStorage.setItem('crown-save-v3',JSON.stringify(S));}catch(e){}}};
 const crownLegacyRender=render;
 render=function(){
  const extendedTabs=["estates","trade","houses","court","technology","crises"];
