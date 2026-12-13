@@ -424,4 +424,5 @@ render=function(){
 };
 
 render();let last=performance.now(),acc=0;function loop(now){acc+=(now-last)*S.speed;last=now;if(S.run)while(acc>=1000){tick();acc-=1000}requestAnimationFrame(loop)}requestAnimationFrame(loop);
-</script></body></html>
+</script><script src="./crown-engine.js"></script>
+</body></html>
