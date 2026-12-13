@@ -225,5 +225,99 @@ function doAction(s,a,id,toast,log,render){
  const z=s.systems;
  if(a==="policy"){enactPolicy(s,id,toast,log,render);return}
 }
-window.CrownSystems={version:1,goods:GOODS,tech:TECH,policies:POLICIES,ensure,tabHtml,bind,daily,policiesHtml,doAction};
+
+/* Additional production and construction layer */
+const BUILDINGS=[
+ {id:"farm",name:"مزرعه آبی",cost:125,wood:35,stone:0,days:4,desc:"افزایش تولید غله."},
+ {id:"granary",name:"انبار غله",cost:105,wood:45,stone:10,days:3,desc:"افزایش تاب‌آوری غذایی استان."},
+ {id:"mine",name:"معدن توسعه‌یافته",cost:170,wood:55,stone:20,days:6,desc:"افزایش تولید آهن."},
+ {id:"market",name:"بازار سرپوشیده",cost:145,wood:20,stone:35,days:5,desc:"افزایش اعتبار و رونق بازار."},
+ {id:"school",name:"مدرسه وقفی",cost:190,wood:20,stone:65,days:7,desc:"افزایش تولید دانش."},
+ {id:"road",name:"ایستگاه راه شاهی",cost:120,wood:25,stone:35,days:4,desc:"بهبود پایداری کاروان‌ها."}
+];
+const ensureBase=ensure;
+ensure=function(s){
+ const out=ensureBase(s);
+ if(s.systems){
+  s.systems.construction=s.systems.construction||[];
+  s.systems.provinces.forEach(p=>{p.buildingTypes=p.buildingTypes||[]});
+ }
+ return out;
+};
+const tabHtmlBase=tabHtml;
+tabHtml=function(s,tab){
+ const z=s.systems;
+ if(tab==="estates"){
+  const cards=s.regions.map((r,i)=>{
+   const p=z.provinces[i];
+   const options=BUILDINGS.map(b=>'<option value="'+b.id+'">'+b.name+' · '+money(b.cost)+' طلا</option>').join("");
+   return '<article class="grand-card"><div class="grand-card-head"><span class="seal">♜</span><div><b>'+r.name+'</b><small>'+r.terrain+' · '+r.kind+'</small></div><strong>سطح '+money(r.dev)+'</strong></div><div class="grand-metrics"><span>جمعیت <b>'+money(r.pop)+'</b></span><span>وفاداری <b>'+money(r.loyalty)+'٪</b></span><span>رونق <b>'+money(p.prosperity)+'٪</b></span><span>ناآرامی <b>'+money(p.unrest)+'٪</b></span></div><div class="grand-meter"><i style="width:'+p.prosperity+'%"></i></div><p class="mutedline">تخصص: '+goodsName(p.specialty)+' · فرماندار: '+(p.governor||"اداره مستقیم تاج")+'</p><div class="grand-actions"><button data-gs="invest" data-id="'+i+'">سرمایه‌گذاری · ۱۰۰ طلا</button><button data-gs="governor" data-id="'+i+'">تغییر فرماندار</button><button data-gs="relief" data-id="'+i+'">تخفیف مالیاتی</button></div><small>بناها: '+(p.buildings.join("، ")||"بدون بنای ویژه")+'</small><div class="build-controls"><select data-build-select="'+i+'">'+options+'</select><button data-gsx="construct" data-id="'+i+'">ثبت پروژه</button></div></article>';
+  }).join("");
+  const queue=z.construction.length?'<div class="route-list">'+z.construction.map(c=>{const b=BUILDINGS.find(x=>x.id===c.type);return '<article class="route-card"><b>'+(b?b.name:c.type)+'</b><small> · '+s.regions[c.province].name+'</small><div class="route-spec"><span>'+money(c.remaining)+' روز تا تکمیل</span><span>پیشرفت '+money(100*(c.total-c.remaining)/c.total)+'٪</span></div><div class="grand-meter"><i style="width:'+100*(c.total-c.remaining)/c.total+'%"></i></div></article>'}).join("")+'</div>':'<p class="mutedline">هیچ پروژه‌ای در حال ساخت نیست. برای هر استان می‌توان یک برنامه عمرانی تعریف کرد.</p>';
+  return panel("استان‌ها و املاک","شبکه اداره سرزمین",'<p class="mutedline">استان‌ها جمعیت، رونق، وفاداری، تخصص تولیدی و ذخایر مستقل دارند. توسعه هر استان روی اقتصاد و توازن سیاسی کل پادشاهی اثر می‌گذارد.</p><div class="grand-grid">'+cards+'</div>')+panel("صف پروژه‌های عمرانی","سرمایه‌گذاری و ساخت‌وساز",queue);
+ }
+ if(tab==="trade"){
+  const manual=Object.keys(GOODS).map(k=>'<div class="market-row"><span>'+GOODS[k].name+'</span><b>'+money(z.market.prices[k])+' طلا</b><small>موجودی: '+money(z.goods[k])+'</small><div class="market-actions"><button data-gs="buy" data-id="'+k+'">خرید ۱۰</button><button data-gs="sell" data-id="'+k+'">فروش ۱۰</button></div></div>').join("");
+  return tabHtmlBase(s,tab)+panel("بازار آزاد و مبادلات دستی","خرید و فروش کالاها",'<p class="mutedline">قیمت هر کالا بر اساس کمیابی تغییر می‌کند. خرید، موجودی خزانه را افزایش می‌دهد؛ فروش با کسر کارمزد بازار انجام می‌شود.</p><div class="market-grid">'+manual+'</div>');
+ }
+ return tabHtmlBase(s,tab);
+};
+const bindBase=bind;
+bind=function(s,render,toast,log){
+ bindBase(s,render,toast,log);
+ document.querySelectorAll("[data-gsx='construct']").forEach(b=>b.onclick=()=>{
+  const i=Number(b.dataset.id),p=s.systems.provinces[i],select=document.querySelector('[data-build-select="'+i+'"]'),type=select&&select.value,building=BUILDINGS.find(x=>x.id===type);
+  if(!p||!building)return;
+  p.buildingTypes=p.buildingTypes||[];
+  if(p.buildingTypes.includes(type)||s.systems.construction.some(x=>x.province===i&&x.type===type))return toast("این بنا در این استان ساخته شده یا در صف ساخت است.");
+  if(s.gold<building.cost||s.wood<building.wood||s.stone<building.stone)return toast("منابع لازم برای این پروژه کافی نیست.");
+  s.gold-=building.cost;s.wood-=building.wood;s.stone-=building.stone;
+  s.systems.construction.push({type,province:i,remaining:building.days,total:building.days});
+  log("آغاز پروژه عمرانی","ساخت "+building.name+" در "+s.regions[i].name+" آغاز شد.");
+  render();
+ });
+ document.querySelectorAll("[data-gs='buy'],[data-gs='sell']").forEach(b=>b.onclick=()=>{
+  const key=b.dataset.id,price=s.systems.market.prices[key]||GOODS[key].base,qty=10;
+  if(!GOODS[key])return;
+  if(b.dataset.gs==="buy"){
+   const cost=Math.ceil(price*qty);
+   if(s.gold<cost)return toast("خزانه برای خرید این مقدار کافی نیست.");
+   s.gold-=cost;s.systems.goods[key]=(s.systems.goods[key]||0)+qty;
+   if(key==="grain")s.food+=qty;if(key==="timber")s.wood+=qty;if(key==="stone")s.stone+=qty;if(key==="iron")s.iron+=qty;
+   log("خرید بازار",qty+" واحد "+goodsName(key)+" از بازار خریداری شد.");
+  }else{
+   if((s.systems.goods[key]||0)<qty)return toast("موجودی کافی برای فروش نداری.");
+   s.systems.goods[key]-=qty;const revenue=Math.floor(price*qty*.82);s.gold+=revenue;
+   if(key==="grain")s.food=Math.max(0,s.food-qty);if(key==="timber")s.wood=Math.max(0,s.wood-qty);if(key==="stone")s.stone=Math.max(0,s.stone-qty);if(key==="iron")s.iron=Math.max(0,s.iron-qty);
+   log("فروش بازار",qty+" واحد "+goodsName(key)+" به ارزش "+money(revenue)+" طلا فروخته شد.");
+  }
+  render();
+ });
+};
+const dailyBase=daily;
+daily=function(s,log){
+ dailyBase(s,log);
+ const z=s.systems;
+ z.provinces.forEach((p,i)=>{
+  const types=p.buildingTypes||[];
+  if(types.includes("farm"))s.food+=3;
+  if(types.includes("mine"))s.iron+=2;
+  if(types.includes("school"))s.knowledge+=1;
+  if(types.includes("market"))z.market.reputation=clamp(z.market.reputation+.15,0,100);
+  if(types.includes("road"))z.routes.forEach(r=>r.risk=clamp(r.risk-.03,3,35));
+  if(types.includes("granary"))p.stocks.grain=(p.stocks.grain||0)+1;
+ });
+ z.construction=z.construction.filter(c=>{
+  c.remaining--;
+  if(c.remaining>0)return true;
+  const b=BUILDINGS.find(x=>x.id===c.type),p=z.provinces[c.province];
+  if(!b||!p)return false;
+  p.buildingTypes=p.buildingTypes||[];
+  p.buildingTypes.push(c.type);p.buildings.push(b.name);
+  log("پروژه تکمیل شد",b.name+" در "+p.name+" آماده بهره‌برداری است.");
+  return false;
+ });
+};
+
+window.CrownSystems={version:1,goods:GOODS,buildings:BUILDINGS,tech:TECH,policies:POLICIES,ensure,tabHtml,bind,daily,policiesHtml,doAction};
 })();
