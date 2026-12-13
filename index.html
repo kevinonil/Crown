@@ -197,6 +197,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
  <button data-tab="governance"><i>⚜</i><span>تاج‌وتخت</span></button>
  <button data-tab="estates"><i>⌂</i><span>املاک و استان‌ها</span></button>
  <button data-tab="trade"><i>⇄</i><span>بازار و تجارت</span></button>
+ <button data-tab="ledger"><i>▤</i><span>دفتر مالی</span></button>
  <button data-tab="houses"><i>⚜</i><span>خاندان‌ها</span></button>
  <button data-tab="court"><i>♟</i><span>دربار و مناصب</span></button>
  <button data-tab="technology"><i>⌘</i><span>درخت دانش</span></button>
@@ -398,7 +399,7 @@ const crownLegacyDaily=daily;
 daily=function(){crownLegacyDaily();CrownSystems.daily(S,log);S.dynasty.reignDays++;if(S.dynasty.reignDays%365===0){S.dynasty.rulerAge++;S.dynasty.heirAge++;}if(S.day%5===0){try{localStorage.setItem('crown-save-v3',JSON.stringify(S));}catch(e){}}};
 const crownLegacyRender=render;
 render=function(){
- const extendedTabs=["estates","trade","houses","court","technology","crises"];
+ const extendedTabs=["estates","trade","ledger","houses","court","technology","crises"];
  if(extendedTabs.includes(S.tab)){
   renderTop();
   document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===S.tab));
