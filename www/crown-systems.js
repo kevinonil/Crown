@@ -167,7 +167,7 @@ function daily(s,log){
   if(p.specialty==="timber"){z.goods.timber+=output;s.wood+=Math.max(0,output-1)}
   if(p.specialty!=="grain"&&p.specialty!=="iron"&&p.specialty!=="timber"&&GOODS[p.specialty])z.goods[p.specialty]=(z.goods[p.specialty]||0)+output
   p.stocks.grain=Math.max(0,(p.stocks.grain||0)-Math.ceil(r.pop/4500));
-  const foodNeed=Math.ceil(r.pop/3200),localFood=p.stocks.grain;
+  const foodNeed=Math.ceil(r.pop/3200);if(p.stocks.grain<foodNeed&&z.goods.grain>0){const transfer=Math.min(foodNeed*2,z.goods.grain);p.stocks.grain+=transfer;z.goods.grain-=transfer;}const localFood=p.stocks.grain;
   if(localFood<foodNeed){p.prosperity=clamp(p.prosperity-.7,0,100);p.unrest=clamp(p.unrest+1,0,100);r.loyalty=clamp(r.loyalty-.25,0,100)}
   else{p.prosperity=clamp(p.prosperity+.12,0,100);p.unrest=clamp(p.unrest-.08,0,100)}
   if(p.governor){let a=s.advisors.find(x=>x.name===p.governor);if(a){p.prosperity=clamp(p.prosperity+(a.skill-60)*.003,0,100);a.loyalty=clamp(a.loyalty-.01,0,100)}}
