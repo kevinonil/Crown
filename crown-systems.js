@@ -87,7 +87,7 @@ function ensure(s){
   ],
   houses:HOUSES.map(x=>Object.assign({},x)),
   neighbors:(s.countries||[]).map((c,i)=>({name:c.name,relation:c.relation,trust:c.trust,power:c.power,treasury:500+i*100,stability:60+i*5,trade:c.trade,stance:c.relation<0?"رقیب":"محتاط",lastMove:0,goal:["trade","influence","security","prestige"][i%4]})),
-  tech:Object.fromEntries(TECH.map(t=>[t.id,0])),research:null,policies:[],policyCooldown:{},debt:0,courtBudget:8,
+  tech:Object.fromEntries(TECH.map(t=>[t.id,0])),research:null,policies:[],policyCooldown:{},policyDuration:{},debt:0,courtBudget:8,
   court:{appointments:{treasurer:0,steward:1,envoy:2,judge:3,scholar:4},favor:55,ceremony:0},
   crisis:null,crisisCooldown:0,missions:{},ledger:[],yearStats:{income:0,expense:0,trade:0,food:0},turn:0,
   history:["آغاز دوره تازه دودمان آذرنشان"],succession:{heir:"شاهزاده مهراد",heirAge:22,eligible:true,transitioned:false},
@@ -125,7 +125,8 @@ function tabHtml(s,tab){
  }
  if(tab==="crises"){
   const crisis=z.crisis;
-  return panel("شورای بحران","تصمیم‌های دشوار و پیامدهای بلندمدت",crisis?'<div class="crisis-sheet"><small>فرمان فوری · تصمیم سلطنتی</small><h2>'+crisis.title+'</h2><p>'+crisis.text+'</p><div class="crisis-choices">'+crisis.choices.map(c=>'<article><b>'+c.label+'</b><p class="mutedline">'+c.desc+'</p><button data-gs="crisis" data-id="'+c.id+'">صدور فرمان</button></article>').join("")+'</div></div>':'<div class="empty-state"><div class="seal">⚖</div><h3>در حال حاضر بحران فعالی وجود ندارد</h3><p>بحران‌ها بر اساس وضعیت خزانه، بازار، وفاداری خاندان‌ها و شرایط استان‌ها پدیدار می‌شوند. تصمیم‌های شتاب‌زده ممکن است پیامدهای چندماهه داشته باشند.</p><p class="mutedline">آخرین بحران: '+(z.history[0]||"هنوز ثبت نشده")+'</p></div>')+
+  const crisisTemplate=crisis&&CRISES.find(x=>x.id===crisis.id);
+  return panel("شورای بحران","تصمیم‌های دشوار و پیامدهای بلندمدت",crisis?'<div class="crisis-sheet"><small>فرمان فوری · تصمیم سلطنتی</small><h2>'+crisis.title+'</h2><p>'+crisis.text+'</p><div class="crisis-choices">'+(crisisTemplate?crisisTemplate.choices:[]).map(c=>'<article><b>'+c.label+'</b><p class="mutedline">'+c.desc+'</p><button data-gs="crisis" data-id="'+c.id+'">صدور فرمان</button></article>').join("")+'</div></div>':'<div class="empty-state"><div class="seal">⚖</div><h3>در حال حاضر بحران فعالی وجود ندارد</h3><p>بحران‌ها بر اساس وضعیت خزانه، بازار، وفاداری خاندان‌ها و شرایط استان‌ها پدیدار می‌شوند. تصمیم‌های شتاب‌زده ممکن است پیامدهای چندماهه داشته باشند.</p><p class="mutedline">آخرین بحران: '+(z.history[0]||"هنوز ثبت نشده")+'</p></div>')+
   panel("دفتر تعهدات","بدهی‌ها و وضعیت ملی",'<div class="grand-metrics"><span>بدهی سلطنتی <b>'+money(z.debt)+' طلا</b></span><span>اعتبار بازار <b>'+money(z.market.reputation)+'٪</b></span><span>تعداد قراردادها <b>'+money(z.routes.filter(r=>r.active).length)+'</b></span><span>فناوری تکمیل‌شده <b>'+money(Object.values(z.tech).filter(v=>v>0).length)+'</b></span></div>');
  }
  return "";
@@ -134,6 +135,7 @@ function panel(title,sub,body){return '<section class="panel grand-panel"><div c
 function bind(s,render,toast,log){
  document.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{
   const a=b.dataset.gs,id=b.dataset.id,n=Number(id),z=s.systems;
+  if(a==="policy"){enactPolicy(s,id,toast,log,render);return;}
   if(a==="invest"){let r=s.regions[n],p=z.provinces[n];if(s.gold<100)return toast("خزانه برای سرمایه‌گذاری کافی نیست.");s.gold-=100;p.investment+=1;p.prosperity=clamp(p.prosperity+7,0,100);r.dev+=1;r.loyalty=clamp(r.loyalty+2,0,100);log("سرمایه‌گذاری استانی","در "+r.name+" سرمایه‌گذاری شد؛ ظرفیت تولید و رونق افزایش یافت.");}
   if(a==="governor"){let p=z.provinces[n],r=s.regions[n];if(s.influence<12)return toast("برای انتصاب فرماندار به ۱۲ نفوذ نیاز است.");s.influence-=12;let candidates=s.advisors.filter(x=>x.job!=="governor");let cur=p.governor;p.governor=cur?null:candidates[(n+s.stats.days)%candidates.length].name;log("انتصاب استانی",p.governor?("فرماندار "+p.governor+" به "+r.name+" منصوب شد."):"اداره مستقیم "+r.name+" به دربار بازگشت.");}
   if(a==="relief"){let r=s.regions[n];if(s.gold<60)return toast("خزانه کافی نیست.");s.gold-=60;r.loyalty=clamp(r.loyalty+6,0,100);z.provinces[n].unrest=clamp(z.provinces[n].unrest-8,0,100);z.provinces[n].prosperity=clamp(z.provinces[n].prosperity+2,0,100);log("تخفیف مالیاتی","فشار مالیاتی در "+r.name+" برای یک دوره کاهش یافت.");}
@@ -144,7 +146,7 @@ function bind(s,render,toast,log){
   if(a==="appoint"){let role=id;let idx=z.court.appointments[role];let next=(idx+1)%s.advisors.length;z.court.appointments[role]=next;log("تغییر منصب","مسئولیت "+({treasurer:"خزانه‌داری",steward:"املاک",envoy:"سفارت",judge:"دادگستری",scholar:"دانش"}[role])+" به "+s.advisors[next].name+" واگذار شد.");}
   if(a==="rewardadvisor"){let x=s.advisors[n];if(s.gold<40)return toast("خزانه کافی نیست.");s.gold-=40;x.loyalty=clamp(x.loyalty+8,0,100);z.court.favor=clamp(z.court.favor+2,0,100);log("پاداش دربار","به "+x.name+" پاداش پرداخت شد.");}
   if(a==="research"){let t=TECH.find(x=>x.id===id);if(!t||!t.requires.every(k=>z.tech[k]>0)||z.research||z.tech[id]>0)return toast("شرایط آغاز این پژوهش فراهم نیست.");if(s.knowledge<t.cost)return toast("دانش کافی نیست.");s.knowledge-=t.cost;z.research={id:t.id,name:t.name,remaining:t.days,total:t.days};log("آغاز پژوهش","پژوهش "+t.name+" آغاز شد و "+t.days+" روز زمان می‌برد.");}
-  if(a==="crisis"){let c=z.crisis;if(!c)return;let choice=c.choices.find(x=>x.id===id);if(!choice)return;choice.apply(s);z.history.unshift(c.title+" — "+choice.label);z.history=z.history.slice(0,20);z.crisis=null;z.crisisCooldown=12;log("تصمیم شورای بحران",c.title+"؛ "+choice.label);}
+  if(a==="crisis"){let c=z.crisis;if(!c)return;let template=CRISES.find(x=>x.id===c.id);let choice=template&&template.choices.find(x=>x.id===id);if(!choice)return;choice.apply(s);z.history.unshift(c.title+" — "+choice.label);z.history=z.history.slice(0,20);z.crisis=null;z.crisisCooldown=12;log("تصمیم شورای بحران",c.title+"؛ "+choice.label);}
   render();
  });
 }
@@ -178,7 +180,18 @@ function daily(s,log){
  if(z.research){z.research.remaining--;if(z.research.remaining<=0){z.tech[z.research.id]=1;log("پژوهش تکمیل شد","فناوری "+z.research.name+" به دست پژوهشگران دربار تکمیل شد.");z.research=null;}}
  z.houses.forEach(h=>{if(h.loyalty<35)h.ambition=clamp(h.ambition+.4,0,100);if(h.loyalty>75)h.ambition=clamp(h.ambition-.15,0,100);if(h.ambition>82&&z.turn%7===0){s.legitimacy=clamp(s.legitimacy-1,0,100);log("تنش اشرافی",h.name+" خواهان سهم بیشتری در تصمیم‌گیری سلطنتی است.");}});
  if(z.turn%5===0)z.neighbors.forEach((n,i)=>{const change=(Math.random()-.5)*3;n.relation=clamp(n.relation+change,-100,100);n.stability=clamp(n.stability+(Math.random()-.48)*2,20,95);if(n.trade&&n.relation<-35){n.trade=false;log("پیمان تجاری لغو شد","دربار "+n.name+" به دلیل تیرگی روابط، مبادلات رسمی را متوقف کرد.");}if(z.turn-n.lastMove>15&&n.relation>35&&!n.trade&&Math.random()<.22){n.lastMove=z.turn;log("پیشنهاد همسایه","دربار "+n.name+" برای گسترش مبادلات پیام فرستاده است.");}});
- z.policies=z.policies.filter(id=>{let p=POLICIES.find(x=>x.id===id);if(!p)return false;return true});
+ z.policies=z.policies.filter(id=>{
+  const p=POLICIES.find(x=>x.id===id);if(!p)return false;
+  z.policyDuration[id]=(z.policyDuration[id]||p.days)-1;
+  if(z.policyDuration[id]<=0){delete z.policyDuration[id];Object.keys(p.effects).forEach(k=>z.policyEffects[k]=Math.max(0,(z.policyEffects[k]||0)-p.effects[k]));log("پایان سیاست",p.name+" به پایان دوره اجرا رسید.");return false;}
+  if(id==="land")s.gold+=2;
+  if(id==="guild")z.market.reputation=clamp(z.market.reputation+.12,0,100);
+  if(id==="roads")s.gold=Math.max(0,s.gold-2);
+  if(id==="grain")s.food+=2;
+  if(id==="justice")s.legitimacy=clamp(s.legitimacy+.04,0,100);
+  if(id==="charter")z.provinces.forEach(p=>p.prosperity=clamp(p.prosperity+.08,0,100));
+  return true;
+ });
  z.debt=Math.max(0,z.debt-Math.min(z.debt,Math.max(0,Math.floor((s.gold>0?3:1)))));
  if(z.debt>0)s.gold-=Math.min(3,z.debt);
  if(z.turn%30===0){
@@ -192,7 +205,7 @@ function daily(s,log){
   else if(z.houses.some(h=>h.loyalty<48&&h.ambition>65))candidate=CRISES.find(x=>x.id==="noble_petition");
   else if(z.market.reputation<40||z.provinces[1].unrest>55)candidate=CRISES.find(x=>x.id==="guild_dispute");
   else if(z.turn%19===0)candidate=pick(CRISES);
-  if(candidate){z.crisis={id:candidate.id,title:candidate.title,text:candidate.text,choices:candidate.choices};log("بحران تازه",candidate.title+"؛ شورای سلطنتی منتظر فرمان توست.");}
+  if(candidate){z.crisis={id:candidate.id,title:candidate.title,text:candidate.text};log("بحران تازه",candidate.title+"؛ شورای سلطنتی منتظر فرمان توست.");}
  }else if(z.crisisCooldown>0)z.crisisCooldown--;
  z.court.favor=clamp(z.court.favor+(s.stable>65?.05:-.08),0,100);
  s.prestige=Math.max(0,s.prestige+(s.stable>75?.08:-.03));
@@ -201,7 +214,7 @@ function enactPolicy(s,id,toast,log,render){
  const z=s.systems,p=POLICIES.find(x=>x.id===id);if(!p||z.policies.includes(id))return toast("این سیاست از قبل فعال است.");
  if(s.gold<p.cost)return toast("خزانه برای اجرای این سیاست کافی نیست.");
  if((z.policyCooldown[id]||0)>z.turn)return toast("برای اجرای دوباره این سیاست باید مدتی صبر کنی.");
- s.gold-=p.cost;z.policies.push(id);Object.keys(p.effects).forEach(k=>z.policyEffects[k]=(z.policyEffects[k]||0)+p.effects[k]);log("سیاست سلطنتی",p.name+" برای "+p.days+" روز اجرا شد.");
+ s.gold-=p.cost;z.policies.push(id);z.policyDuration[id]=p.days;Object.keys(p.effects).forEach(k=>z.policyEffects[k]=(z.policyEffects[k]||0)+p.effects[k]);log("سیاست سلطنتی",p.name+" برای "+p.days+" روز اجرا شد.");
  render();
 }
 function policiesHtml(s){
