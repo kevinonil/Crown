@@ -25,7 +25,17 @@ function day(){
  S.provinces.forEach(x=>{x.prosperity=clamp(x.prosperity+x.road*.04+x.market*.03-(S.law.tax>1.2?.2:0));x.loyalty=clamp(x.loyalty+(S.law.tax>1.2?-.25:.04));x.security=clamp(x.security+(border?border.skill/500:0)-.02)});
  S.factions.forEach((f,i)=>{f.content=clamp(f.content+(S.law.tax>1.2?(i===2?-.7:-.2):.08)+(i===1&&S.routes.some(r=>r.active)?.15:0)+(i===1&&S.law.toll>1.2?-.45:0)+(i===2&&S.grain<100?-1:0))});
  if(S.petitionCooldown>0)S.petitionCooldown--;
- if(!S.crisis&&S.petitionCooldown===0){let pi=S.factions.findIndex(f=>f.power>=60&&f.content<27);if(pi>=0){let f=S.factions[pi];S.petitionCooldown=20;S.crisis={title:'دادخواست '+f.name,body:'نمایندگان '+f.name+' با تکیه بر نفوذ سیاسی خود خواسته‌ای رسمی مطرح کرده‌اند: '+f.demand+'. تصمیم شما بر وفاداری استان‌ها و توازن قدرت اثر می‌گذارد.',choices:['پذیرش بخشی از خواسته','رد دادخواست و حفظ سیاست فعلی']};S._event={c:[['پذیرش بخشی از خواسته',()=>{S.gold-=45;f.content=clamp(f.content+14);f.power=clamp(f.power-2);S.provinces[pi%S.provinces.length].loyalty=clamp(S.provinces[pi%S.provinces.length].loyalty+3);log('توافق با طبقات','بخشی از خواسته '+f.name+' پذیرفته شد.')}],['رد دادخواست',()=>{f.content=clamp(f.content-8);f.power=clamp(f.power+3);S.prestige=Math.max(0,(S.prestige||35)-2);S.provinces[pi%S.provinces.length].loyalty=clamp(S.provinces[pi%S.provinces.length].loyalty-2);log('رد دادخواست','رد درخواست '+f.name+ تنش سیاسی را افزایش داد.')}]]}}
+ if(!S.crisis&&S.petitionCooldown===0){
+  let pi=S.factions.findIndex(f=>f.power>=60&&f.content<27);
+  if(pi>=0){
+   let f=S.factions[pi];S.petitionCooldown=20;
+   S.crisis={title:'دادخواست '+f.name,body:'نمایندگان '+f.name+' با تکیه بر نفوذ سیاسی خود خواسته‌ای رسمی مطرح کرده‌اند: '+f.demand+'. تصمیم شما بر وفاداری استان‌ها و توازن قدرت اثر می‌گذارد.',choices:['پذیرش بخشی از خواسته','رد دادخواست و حفظ سیاست فعلی']};
+   S._event={c:[
+    ['پذیرش بخشی از خواسته',()=>{S.gold-=45;f.content=clamp(f.content+14);f.power=clamp(f.power-2);S.provinces[pi%S.provinces.length].loyalty=clamp(S.provinces[pi%S.provinces.length].loyalty+3);log('توافق با طبقات','بخشی از خواسته '+f.name+' پذیرفته شد.')}],
+    ['رد دادخواست',()=>{f.content=clamp(f.content-8);f.power=clamp(f.power+3);S.prestige=Math.max(0,(S.prestige||35)-2);S.provinces[pi%S.provinces.length].loyalty=clamp(S.provinces[pi%S.provinces.length].loyalty-2);log('رد دادخواست','رد درخواست '+f.name+' تنش سیاسی را افزایش داد.')}]
+   ]};
+  }
+ }
  S.routes.filter(r=>r.active).forEach(r=>{r.progress++;if(r.progress>=r.days){let gain=Math.round((r.goods==='پارچه'?42:48)*(.75+S.law.toll*.25));let ambush=Math.random()*100<r.risk*.45,received=gain;if(ambush){let loss=Math.round(gain*.55);received=gain-loss;S.gold+=received;let n=S.neighbors.find(x=>x.name===r.to);if(n)n.relation=clamp(n.relation-2);log('اختلال در مسیر کاروان','بخشی از محموله '+r.name+' از دست رفت؛ زیان '+fa(loss)+' سکه.')}else{S.gold+=gain;let n=S.neighbors.find(x=>x.name===r.to);if(n){n.relation=clamp(n.relation+2);n.trust=clamp(n.trust+1)}}S.stats.trade++;r.progress=0;log('بازگشت کاروان',r.name+' بازگشت و '+received+' سکه سود داشت.')}});
  S.projects.forEach(x=>x.left--);S.projects.filter(x=>x.left<=0).forEach(x=>{let v=S.provinces[x.province];v[x.field]++;log('پایان پروژه',x.name+' در '+v.name+' تکمیل شد.')});S.projects=S.projects.filter(x=>x.left>0);
  if(S.research){S.research.left--;if(S.research.left<=0){let k=S.research.key;S.tech[k]=(S.tech[k]||0)+1;log('پژوهش تکمیل شد','سطح فناوری '+k+' افزایش یافت.');S.research=null}}
