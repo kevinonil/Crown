@@ -17,6 +17,7 @@ function day(){
  S.factions.forEach((f,i)=>{f.content=clamp(f.content+(S.law.tax>1.2?(i===2?-.7:-.2):.08)+(i===1&&S.routes.some(r=>r.active)?.15:0)+(i===2&&S.grain<100?-1:0))});
  S.routes.filter(r=>r.active).forEach(r=>{r.progress++;if(r.progress>=r.days){let gain=r.goods==='پارچه'?42:48;S.gold+=gain;S.stats.trade++;let n=S.neighbors.find(x=>x.name===r.to);if(n){n.relation=clamp(n.relation+2);n.trust=clamp(n.trust+1)}r.progress=0;log('بازگشت کاروان',r.name+' بازگشت و '+gain+' سکه سود داشت.')}});
  S.projects.forEach(x=>x.left--);S.projects.filter(x=>x.left<=0).forEach(x=>{let v=S.provinces[x.province];v[x.field]++;log('پایان پروژه',x.name+' در '+v.name+' تکمیل شد.')});S.projects=S.projects.filter(x=>x.left>0);
+ if(S.research){S.research.left--;if(S.research.left<=0){let k=S.research.key;S.tech[k]=(S.tech[k]||0)+1;log('پژوهش تکمیل شد','سطح فناوری '+k+' افزایش یافت.');S.research=null}}
  if(S.grain<0){S.grain=0;S.factions[2].content=clamp(S.factions[2].content-8);S.provinces.forEach(x=>x.loyalty=clamp(x.loyalty-2));log('بحران آذوقه','کمبود غله رضایت روستاها و وفاداری استان‌ها را کاهش داد.')}
  if(S.gold<0){S.factions[0].content=clamp(S.factions[0].content-2);log('کسری خزانه','هزینه‌های حکومت از درآمد بیشتر شد.')}
  if(S.day%7===0)rollEvent();
