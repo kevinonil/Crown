@@ -152,7 +152,9 @@ function bind(s,render,toast,log){
 }
 function calcProfit(s,r){const price=s.systems.market.prices[r.good]||GOODS[r.good].base;return Math.max(8,Math.round(price*r.amount*.32*(1+r.level*.12)));}
 function daily(s,log){
- const z=s.systems;z.turn++;z.provinces.forEach((p,i)=>{
+ const z=s.systems;z.turn++;
+ z.neighbors.forEach((n,i)=>{if(s.countries&&s.countries[i]){n.relation=s.countries[i].relation;n.trust=s.countries[i].trust;n.trade=s.countries[i].trade;}});
+ z.provinces.forEach((p,i)=>{
   const r=s.regions[i],base=2+Math.floor(r.dev*.8)+(z.tech.crop||0),bonus=z.policies.includes("grain")?2:0;
   const output=base+bonus+(p.specialty==="grain"?3:p.specialty==="iron"?2:1);
   p.stocks[p.specialty]=(p.stocks[p.specialty]||0)+output;
@@ -179,7 +181,8 @@ function daily(s,log){
  });
  if(z.research){z.research.remaining--;if(z.research.remaining<=0){z.tech[z.research.id]=1;log("پژوهش تکمیل شد","فناوری "+z.research.name+" به دست پژوهشگران دربار تکمیل شد.");z.research=null;}}
  z.houses.forEach(h=>{if(h.loyalty<35)h.ambition=clamp(h.ambition+.4,0,100);if(h.loyalty>75)h.ambition=clamp(h.ambition-.15,0,100);if(h.ambition>82&&z.turn%7===0){s.legitimacy=clamp(s.legitimacy-1,0,100);log("تنش اشرافی",h.name+" خواهان سهم بیشتری در تصمیم‌گیری سلطنتی است.");}});
- if(z.turn%5===0)z.neighbors.forEach((n,i)=>{const change=(Math.random()-.5)*3;n.relation=clamp(n.relation+change,-100,100);n.stability=clamp(n.stability+(Math.random()-.48)*2,20,95);if(n.trade&&n.relation<-35){n.trade=false;log("پیمان تجاری لغو شد","دربار "+n.name+" به دلیل تیرگی روابط، مبادلات رسمی را متوقف کرد.");}if(z.turn-n.lastMove>15&&n.relation>35&&!n.trade&&Math.random()<.22){n.lastMove=z.turn;log("پیشنهاد همسایه","دربار "+n.name+" برای گسترش مبادلات پیام فرستاده است.");}});
+ if(z.turn%5===0)z.neighbors.forEach((n,i)=>{if(n.offer&&n.offer.expires<z.turn){n.offer=null;n.trust=clamp(n.trust-2,0,100);}const change=(Math.random()-.5)*3;n.relation=clamp(n.relation+change,-100,100);n.stability=clamp(n.stability+(Math.random()-.48)*2,20,95);if(n.trade&&n.relation<-35){n.trade=false;log("پیمان تجاری لغو شد","دربار "+n.name+" به دلیل تیرگی روابط، مبادلات رسمی را متوقف کرد.");}if(z.turn-n.lastMove>15&&n.relation>35&&!n.trade&&!n.offer&&Math.random()<.22){n.lastMove=z.turn;n.offer={type:"trade",expires:z.turn+10};log("پیشنهاد همسایه","دربار "+n.name+" پیمان تجاری تازه‌ای پیشنهاد کرده است.");}
+  if(s.countries&&s.countries[i]){s.countries[i].relation=n.relation;s.countries[i].trust=n.trust;s.countries[i].trade=n.trade;}});
  z.policies=z.policies.filter(id=>{
   const p=POLICIES.find(x=>x.id===id);if(!p)return false;
   z.policyDuration[id]=(z.policyDuration[id]||p.days)-1;
@@ -319,5 +322,26 @@ daily=function(s,log){
  });
 };
 
-window.CrownSystems={version:1,goods:GOODS,buildings:BUILDINGS,tech:TECH,policies:POLICIES,ensure,tabHtml,bind,daily,policiesHtml,doAction};
+
+function offersHtml(s){
+ const offers=s.systems.neighbors.map((n,i)=>n.offer?'<article class="route-card"><b>پیشنهاد دربار '+n.name+'</b><div class="route-spec"><span>پیمان بازرگانی دوجانبه</span><span>رابطه فعلی: '+money(n.relation)+' · اعتماد: '+money(n.trust)+'</span><span>مهلت پاسخ: '+money(Math.max(0,n.offer.expires-s.systems.turn))+' روز</span></div><button data-offer="accept" data-id="'+i+'">پذیرش · ۲۰ نفوذ</button><button data-offer="decline" data-id="'+i+'">رد پیشنهاد</button></article>':'').join("");
+ return panel("پیام‌های دیپلماتیک","پیشنهادهای فعال همسایگان",offers?'<div class="route-list">'+offers+'</div>':'<p class="mutedline">در حال حاضر پیشنهاد رسمی بازی برای پاسخ وجود ندارد. رفتار همسایگان بر اساس روابط، پیمان‌ها و وضعیت داخلی آن‌ها تغییر می‌کند.</p>');
+}
+function resolveOffer(s,index,decision,toast,log){
+ const z=s.systems,n=z.neighbors[index];if(!n||!n.offer)return toast("این پیشنهاد دیگر معتبر نیست.");
+ if(n.offer.expires<z.turn){n.offer=null;return toast("مهلت پاسخ به پیشنهاد به پایان رسیده است.");}
+ if(decision==="accept"){
+  if(s.influence<20)return toast("برای پذیرش پیمان به ۲۰ نفوذ نیاز است.");
+  s.influence-=20;n.trade=true;n.relation=clamp(n.relation+7,-100,100);n.trust=clamp(n.trust+12,0,100);
+  if(s.countries&&s.countries[index]){s.countries[index].trade=true;s.countries[index].relation=n.relation;s.countries[index].trust=n.trust;}
+  log("پیمان تجاری تازه","پادشاهی با "+n.name+" پیمان بازرگانی دوجانبه امضا کرد.");
+ }else{
+  n.relation=clamp(n.relation-4,-100,100);n.trust=clamp(n.trust-6,0,100);
+  if(s.countries&&s.countries[index]){s.countries[index].relation=n.relation;s.countries[index].trust=n.trust;}
+  log("رد پیشنهاد دیپلماتیک","پیشنهاد تجاری دربار "+n.name+" رد شد.");
+ }
+ n.offer=null;
+}
+
+window.CrownSystems={version:1,goods:GOODS,buildings:BUILDINGS,tech:TECH,policies:POLICIES,ensure,tabHtml,bind,daily,policiesHtml,offersHtml,resolveOffer,doAction};
 })();
