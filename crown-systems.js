@@ -378,5 +378,27 @@ function resolveOffer(s,index,decision,toast,log){
  n.offer=null;
 }
 
+
+/* Royal fiscal ledger */
+const tabHtmlLedgerBase=tabHtml;
+tabHtml=function(s,tab){
+ if(tab!=="ledger")return tabHtmlLedgerBase(s,tab);
+ const z=s.systems;
+ const rows=z.ledger.map(m=>'<div class="market-row"><span>سال '+money(m.year)+' · ماه '+money(m.month+1)+'</span><b>خزانه '+money(m.gold)+'</b><small>درآمد '+money(m.income||0)+' · هزینه '+money(m.expense||0)+' · تجارت '+money(m.trade||0)+'</small></div>').join("");
+ return panel("دفتر مالی سلطنت","گزارش‌های دوره‌ای خزانه",'<div class="grand-metrics"><span>بدهی جاری <b>'+money(z.debt)+' طلا</b></span><span>اعتبار بازار <b>'+money(z.market.reputation)+'٪</b></span><span>درآمد دوره جاری <b>'+money(z.yearStats.income)+'</b></span><span>هزینه دوره جاری <b>'+money(z.yearStats.expense)+'</b></span></div>'+(rows?'<div class="market-grid">'+rows+'</div>':'<p class="mutedline">گزارش نخستین ماه هنوز ثبت نشده است.</p>'));
+};
+const dailyLedgerBase=daily;
+daily=function(s,log){
+ const before=s.gold;
+ dailyLedgerBase(s,log);
+ const z=s.systems;z.yearStats=z.yearStats||{income:0,expense:0,trade:0,food:0};
+ const net=s.gold-before;
+ if(net>=0)z.yearStats.income+=net;else z.yearStats.expense+=-net;
+ if(z.turn%30===0&&z.ledger.length){
+  z.ledger[0].income=z.yearStats.income;z.ledger[0].expense=z.yearStats.expense;z.ledger[0].trade=z.yearStats.trade;
+  z.yearStats={income:0,expense:0,trade:0,food:0};
+ }
+};
+
 window.CrownSystems={version:1,goods:GOODS,buildings:BUILDINGS,tech:TECH,policies:POLICIES,ensure,tabHtml,bind,daily,policiesHtml,offersHtml,resolveOffer,doAction};
 })();
