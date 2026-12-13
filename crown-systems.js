@@ -263,7 +263,9 @@ ensure=function(s){
   s.systems.provinces=s.regions.map((r,i)=>{
    r.id=r.id||("province_migration_"+i);r.prosperity=r.prosperity===undefined?60:r.prosperity;r.unrest=r.unrest===undefined?100-r.loyalty:r.unrest;r.terrain=r.terrain||"دشت";r.specialty=r.specialty||"grain";r.stocks=r.stocks||{grain:100,timber:25,stone:20,iron:10};r.buildings=r.buildings||[];
    const p=s.systems.provinces[i]||{};
-   return Object.assign(p,{id:r.id,name:r.name,terrain:r.terrain,specialty:r.specialty,prosperity:p.prosperity===undefined?r.prosperity:p.prosperity,unrest:p.unrest===undefined?r.unrest:p.unrest,stocks:p.stocks||r.stocks,buildings:p.buildings||r.buildings,buildingTypes:p.buildingTypes||[],tax:p.tax||1,governor:p.governor||null,investment:p.investment||0});
+   const merged=Object.assign(p,{id:r.id,name:r.name,terrain:r.terrain,specialty:r.specialty,prosperity:p.prosperity===undefined?r.prosperity:p.prosperity,unrest:p.unrest===undefined?r.unrest:p.unrest,stocks:p.stocks||r.stocks,buildings:p.buildings||r.buildings,buildingTypes:p.buildingTypes||[],tax:p.tax||1,governor:p.governor||null,investment:p.investment||0});
+   r.buildings=merged.buildings;r.stocks=merged.stocks;r.prosperity=merged.prosperity;r.unrest=merged.unrest;r.governor=merged.governor;r.specialty=merged.specialty;
+   return merged;
   });
  }
  return out;
