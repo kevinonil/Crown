@@ -169,9 +169,9 @@ function daily(s,log){
   p.stocks.grain=Math.max(0,(p.stocks.grain||0)-Math.ceil(r.pop/4500));
   const foodNeed=Math.ceil(r.pop/3200);if(p.stocks.grain<foodNeed&&z.goods.grain>0){const transfer=Math.min(foodNeed*2,z.goods.grain);p.stocks.grain+=transfer;z.goods.grain-=transfer;}const localFood=p.stocks.grain;
   if(localFood<foodNeed){p.prosperity=clamp(p.prosperity-.7,0,100);p.unrest=clamp(p.unrest+1,0,100);r.loyalty=clamp(r.loyalty-.25,0,100)}
-  else{p.prosperity=clamp(p.prosperity+.12,0,100);p.unrest=clamp(p.unrest-.08,0,100)}
+  else{p.prosperity=clamp(p.prosperity+.025,0,100);p.unrest=clamp(p.unrest-.03,0,100)}
   if(p.governor){let a=s.advisors.find(x=>x.name===p.governor);if(a){p.prosperity=clamp(p.prosperity+(a.skill-60)*.003,0,100);a.loyalty=clamp(a.loyalty-.01,0,100)}}
-  r.loyalty=clamp(r.loyalty+(p.prosperity-55)*.006-p.unrest*.002,0,100);
+  r.loyalty=clamp(r.loyalty+(p.prosperity-55)*.0015-p.unrest*.001,0,100);
  });
  if(z.turn%5===0){
   Object.keys(GOODS).forEach(k=>{let stock=z.goods[k]||0,base=GOODS[k].base,scarcity=clamp(1.7-(stock/180),.55,2.4);let trend=(Math.random()-.48)*.08;z.market.prices[k]=clamp(Math.round(base*scarcity*(1+trend)),Math.round(base*.45),Math.round(base*3.2));});
