@@ -248,6 +248,10 @@ ensure=function(s){
  const out=ensureBase(s);
  if(s.systems){
   s.systems.construction=s.systems.construction||[];
+  s.systems.yearStats=s.systems.yearStats||{income:0,expense:0,trade:0,food:0};
+  s.systems.ledger=s.systems.ledger||[];
+  s.systems.policyDuration=s.systems.policyDuration||{};
+  s.systems.provinces=s.systems.provinces||[];
   PROVINCES.forEach((p,i)=>{
    if(!s.regions.some(r=>r.name===p.name)){
     const index=s.regions.length,id="province_expansion_"+i;
