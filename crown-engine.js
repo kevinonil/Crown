@@ -47,7 +47,7 @@ function render(){
  root.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action,+b.dataset.i));
  root.querySelectorAll('[data-invest]').forEach(b=>b.onclick=()=>{let a=b.dataset.invest.split(',');invest(+a[0],a[1],a[2],+a[3],+a[4],+a[5],+a[6])});
  root.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{let r=S.routes[+b.dataset.route];r.active=!r.active;save();render()});
- root.querySelectorAll('[data-law]').forEach(b=>b.onchange=()=>{S.law[b.dataset.law]=b.value==='market'?'market':+b.value;save();render()});
+ root.querySelectorAll('[data-law]').forEach(b=>b.onchange=()=>{S.law[b.dataset.law]=b.dataset.law==='grain'?b.value:+b.value;save();render()});
  root.querySelectorAll('[data-research]').forEach(b=>b.onclick=()=>{if(S.research)return alert('پژوهش دیگری در جریان است.');if(S.knowledge<60)return alert('۶۰ دانش لازم است.');S.knowledge-=60;S.research={key:b.dataset.research,left:12};save();render()});
 }
 function view(t,p){
