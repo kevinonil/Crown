@@ -310,4 +310,6 @@ function tick(){S.min++;if(S.min===60){S.min=0;S.hour++}if(S.hour===24){S.hour=0
 $('#pause').onclick=()=>{S.run=!S.run;renderTop()};$('#nextDay').onclick=()=>{endDay();toast('یک روز کامل گذشت؛ اقتصاد، مردم و همسایه‌ها به‌روزرسانی شدند.')};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});$('#save').onclick=()=>{localStorage.setItem('crown-save-v2',JSON.stringify(S));toast('پادشاهی ذخیره شد.')};
 try{let v=JSON.parse(localStorage.getItem('crown-save-v2'));if(v)S=Object.assign(fresh(),v)}catch(e){}
 render();let last=performance.now(),acc=0;function loop(now){acc+=(now-last)*S.speed;last=now;if(S.run)while(acc>=1000){tick();acc-=1000}requestAnimationFrame(loop)}requestAnimationFrame(loop);
-</script></body></html>
+</script>
+<script src="./crown-engine.js"></script>
+</body></html>
