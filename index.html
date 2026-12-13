@@ -360,7 +360,7 @@ function diplomacy(kind,i){let c=S.countries[i];if(kind==='envoy'){if(S.gold<40)
  render()}
 function daily(){
  S.stats.days++;let dev=S.regions.reduce((a,r)=>a+r.dev,0),trade=S.countries.filter(c=>c.trade).length;
- let income=Math.round((22+dev*2+trade*4+S.tech.admin*3)*S.tax),foodProd=18+S.tech.agri*4+S.regions[2].dev*2,consume=Math.ceil(S.pop/2600);
+ let income=Math.round((10+dev*.8+trade*2+S.tech.admin*1.5)*S.tax),foodProd=18+S.tech.agri*4+S.regions[2].dev*2,consume=Math.ceil(S.pop/2600);
  if(S.government==='merchant')income+=trade*3;if(S.government==='council')S.knowledge+=1;if(S.government==='feudal')S.factions[0].grievance=Math.max(0,S.factions[0].grievance-.15);
  if(S.edicts.roads)income+=2;if(S.edicts.granary)foodProd+=3;if(S.edicts.academy)S.knowledge+=2;
  S.gold+=income-8-(S.edicts.roads?3:0)-(S.edicts.granary?2:0)-(S.edicts.academy?4:0);S.food+=foodProd-consume*(S.foodPolicy==='feast'?1.25:S.foodPolicy==='ration'?.8:1);
