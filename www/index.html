@@ -279,7 +279,7 @@ function render(){
  ];
  out=panel('ساختار حکومت','نظام سیاسی و شیوه اداره', '<p class="mutedline">نوع حکومت مسیر توسعه کشور را تعیین می‌کند. تغییر نظام هزینه نفوذ دارد و اثر آن در درآمد و تولید روزانه دیده می‌شود.</p><div class="three">'+govs.map(g=>'<div class="eventchoice"><b>'+g[1]+'</b><p class="mutedline">'+g[2]+'</p><button class="btn '+(S.government===g[0]?'good':'')+'" data-gov="'+g[0]+'">'+(S.government===g[0]?'حکومت فعلی':'انتخاب · ۲۵ نفوذ')+'</button></div>').join('')+'</div>');
  out+=panel('فرمان‌های سلطنتی','سیاست‌های اجرایی و هزینه نگهداری','<p class="mutedline">فرمان‌ها دائمی‌اند تا زمانی که آن‌ها را لغو کنی؛ هرکدام هزینه روزانه دارند. پیش از فعال‌سازی، توان خزانه را بررسی کن.</p><div class="actions">'+ed.map(e=>'<div class="eventchoice"><b>'+e[1]+'</b><p class="mutedline">'+e[2]+'</p><button class="btn '+(S.edicts[e[0]]?'good':'')+'" data-edict="'+e[0]+'">'+(S.edicts[e[0]]?'لغو فرمان':'اجرای فرمان')+'</button></div>').join('')+'</div><div class="pill">هزینه روزانه فرمان‌ها: '+fmt((S.edicts.roads?3:0)+(S.edicts.granary?2:0)+(S.edicts.academy?4:0))+' طلا</div>');
- out+=panel('دودمان و جانشینی','میراث تاج‌وتخت','<div class="cols"><div><h3>خانه '+S.dynasty.house+'</h3><div class="listrow"><span>فرمانروای کنونی</span><b>'+S.dynasty.ruler+'</b></div><div class="listrow"><span>وارث شناخته‌شده</span><b>'+S.dynasty.heir+'</b></div><div class="listrow"><span>اعتبار دودمان</span><b>'+fmt(S.prestige)+'</b></div><div class="listrow"><span>پذیرش وارث</span><b>'+fmt(S.dynasty.heirTrust)+'٪</b></div></div><div><h3>قانون جانشینی</h3><p class="mutedline">قانون جانشینی تعیین می‌کند پس از انتقال تاج‌وتخت چه کسی بیشترین حق را دارد.</p><select id="succession" class="select"><option value="eldest" '+(S.dynasty.succession==='eldest'?'selected':'')+'>ارشد دودمان</option><option value="council" '+(S.dynasty.succession==='council'?'selected':'')+'>تأیید شورای سلطنتی</option><option value="designated" '+(S.dynasty.succession==='designated'?'selected':'')+'>وارث برگزیده شاه</option></select><button class="btn primary" id="applySuccession">ثبت قانون · ۱۵ نفوذ</button><button class="btn" id="endorseHeir">تأیید رسمی وارث · ۵۰ طلا</button></div></div>');
+ out+=panel('دودمان و جانشینی','میراث تاج‌وتخت','<div class="cols"><div><h3>خانه '+S.dynasty.house+'</h3><div class="listrow"><span>فرمانروای کنونی</span><b>'+S.dynasty.ruler+'</b></div><div class="listrow"><span>وارث شناخته‌شده</span><b>'+S.dynasty.heir+'</b></div><div class="listrow"><span>اعتبار دودمان</span><b>'+fmt(S.prestige)+'</b></div><div class="listrow"><span>پذیرش وارث</span><b>'+fmt(S.dynasty.heirTrust)+'٪</b></div></div><div><h3>قانون جانشینی</h3><p class="mutedline">قانون جانشینی تعیین می‌کند پس از انتقال تاج‌وتخت چه کسی بیشترین حق را دارد.</p><select id="succession" class="select"><option value="eldest" '+(S.dynasty.succession==='eldest'?'selected':'')+'>ارشد دودمان</option><option value="council" '+(S.dynasty.succession==='council'?'selected':'')+'>تأیید شورای سلطنتی</option><option value="designated" '+(S.dynasty.succession==='designated'?'selected':'')+'>وارث برگزیده شاه</option></select><button class="btn primary" id="applySuccession">ثبت قانون · ۱۵ نفوذ</button><button class="btn" id="endorseHeir">تأیید رسمی وارث · ۵۰ طلا</button><div class="pill">مدت فرمانروایی: <b>'+fmt(S.dynasty.reignDays||0)+' روز</b> · سن پادشاه: <b>'+fmt(S.dynasty.rulerAge||46)+' سال</b></div><div class="pill">انتقال‌های انجام‌شده تاج‌وتخت: '+fmt(S.dynasty.transitions||0)+'</div><button class="btn primary" id="abdicate">واگذاری تاج به وارث و آغاز دوره تازه</button></div></div>');
  out+=panel('اهداف و افتخارات','ماموریت‌های بلندمدت کشور','<p class="mutedline">این اهداف مسیر رشد پادشاهی را مشخص می‌کنند. با تکمیل هر هدف، پاداش آن را دریافت کن.</p><div class="three">'+missionData.map(m=>'<div class="eventchoice"><b>'+m[1]+'</b><p class="mutedline">'+m[2]+'</p><span class="tag">'+(S.missions[m[0]]?'تکمیل و دریافت شد':m[3]?'آماده دریافت':'در حال پیشرفت')+'</span><p class="mutedline">پاداش: '+m[4]+'</p><button class="btn '+(m[3]&&!S.missions[m[0]]?'good':'')+'" data-mission="'+m[0]+'" '+(!m[3]||S.missions[m[0]]?'disabled':'')+'>'+(S.missions[m[0]]?'دریافت شده':m[3]?'دریافت پاداش':'هنوز تکمیل نشده')+'</button></div>').join('')+'</div>');
  }
  if(S.tab==='chronicle'){
@@ -318,6 +318,21 @@ function bindScreen(){
  document.querySelectorAll('[data-edict]').forEach(b=>b.onclick=()=>{let k=b.dataset.edict;if(!S.edicts[k]){let upkeep={roads:3,granary:2,academy:4}[k];if(S.gold<upkeep*5)return toast('خزانه برای اجرای این فرمان توان کافی ندارد.')}S.edicts[k]=!S.edicts[k];log('فرمان سلطنتی',S.edicts[k]?'فرمان جدیدی به اجرا درآمد.':'یکی از فرمان‌های سلطنتی لغو شد.');render()});
  if($('#applySuccession'))$('#applySuccession').onclick=()=>{if(S.influence<15)return toast('نفوذ کافی نیست.');S.influence-=15;S.dynasty.succession=$('#succession').value;S.prestige+=3;log('قانون جانشینی','قانون جانشینی دودمان بازنگری شد.');render()};
  if($('#endorseHeir'))$('#endorseHeir').onclick=()=>{if(S.gold<50)return toast('طلا کافی نیست.');S.gold-=50;S.dynasty.heirTrust=Math.min(100,S.dynasty.heirTrust+12);S.legitimacy=Math.min(100,S.legitimacy+2);log('تأیید وارث','دربار وارث تاج‌وتخت را به رسمیت شناخت.');render()};
+ if($('#abdicate'))$('#abdicate').onclick=()=>{
+  const d=S.dynasty,law=d.succession||'eldest',trust=d.heirTrust||0;
+  if(S.influence<25)return toast('برای انتقال رسمی تاج‌وتخت به ۲۵ نفوذ نیاز است.');
+  if(trust<(law==='designated'?65:law==='council'?55:45))return toast('پذیرش وارث برای انتقال تاج‌وتخت کافی نیست.');
+  if(law==='council'&&(!S.systems.court||S.systems.court.favor<60))return toast('شورای سلطنتی هنوز انتقال تاج‌وتخت را تأیید نمی‌کند.');
+  const former=d.ruler,successor=d.heir;
+  const nextHeirs=['شاهزاده آرش','شاهزاده بهرام','شاهزاده سام','شاهزاده رادین'];
+  d.formerRuler=former;d.ruler=successor;d.heir=nextHeirs[(d.transitions||0)%nextHeirs.length];
+  d.rulerAge=d.heirAge||22;d.heirAge=1;d.heirTrust=55;d.transitions=(d.transitions||0)+1;d.reignDays=0;
+  S.influence-=25;S.prestige+=10;
+  S.legitimacy=Math.max(0,Math.min(100,S.legitimacy+(law==='council'?5:-3)));
+  if(S.systems.court)S.systems.court.favor=Math.min(100,S.systems.court.favor+5);
+  log('انتقال تاج‌وتخت','پس از واگذاری رسمی تاج از '+former+' به '+successor+'، دوره تازه‌ای در دودمان آغاز شد.');
+  toast('وارث به تخت نشست؛ دوره فرمانروایی تازه آغاز شد.');render();
+ };
  const missionRewards={treasury:()=>{S.influence+=120;S.prestige+=15},loyalty:()=>{S.gold+=180;S.prestige+=10},learning:()=>{S.knowledge+=100;S.prestige+=20}};
  const missionReady={treasury:()=>S.gold>=3000,loyalty:()=>S.regions.reduce((a,r)=>a+r.loyalty,0)/S.regions.length>=75,learning:()=>Object.values(S.tech).reduce((a,v)=>a+v,0)>=3};
  document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{let k=b.dataset.mission;if(S.missions[k]||!missionReady[k]())return toast('این هدف هنوز آماده دریافت نیست.');S.missions[k]=true;missionRewards[k]();log('افتخار پادشاهی','هدف بلندمدت «'+({treasury:'خزانه نیرومند',loyalty:'همبستگی قلمرو',learning:'عصر دانش'}[k])+'» تکمیل شد.');render()});
@@ -378,8 +393,9 @@ try{let v=JSON.parse((localStorage.getItem('crown-save-v3')||localStorage.getIte
 
 /* CROWN full simulation integration — preserve legacy saves and systems */
 CrownSystems.ensure(S);
+S.dynasty.transitions=S.dynasty.transitions||0;S.dynasty.reignDays=S.dynasty.reignDays||0;S.dynasty.rulerAge=S.dynasty.rulerAge||46;S.dynasty.heirAge=S.dynasty.heirAge||22;
 const crownLegacyDaily=daily;
-daily=function(){crownLegacyDaily();CrownSystems.daily(S,log);};
+daily=function(){crownLegacyDaily();CrownSystems.daily(S,log);S.dynasty.reignDays++;if(S.dynasty.reignDays%365===0){S.dynasty.rulerAge++;S.dynasty.heirAge++;}};
 const crownLegacyRender=render;
 render=function(){
  const extendedTabs=["estates","trade","houses","court","technology","crises"];
