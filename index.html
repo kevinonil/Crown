@@ -114,6 +114,57 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 .game-menu{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:auto!important;min-height:0!important;flex-direction:row!important;justify-content:flex-start!important;align-items:stretch!important;z-index:12!important}
 .game-menu button{width:auto!important;height:auto!important;flex-direction:row!important;flex:none!important}
 @media(max-width:560px){.game-menu button{flex-direction:column!important}}
+
+/* Grand-strategy simulation interface */
+.grand-panel{margin-bottom:16px}
+.grand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grand-card{background:linear-gradient(145deg,#302e23,#211f19);border:1px solid #6f6043;border-radius:5px;padding:14px;min-width:0;box-shadow:inset 0 1px #ffffff08}
+.grand-card h3{margin:8px 0;color:#ead8ae;font-size:15px}
+.grand-card>small{color:#c6a96c;font-size:10px}
+.grand-card p{line-height:1.8}
+.grand-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.grand-card-head>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.grand-card-head>div small{font-size:10px;color:#b9ad91}
+.grand-card-head>strong{font-size:11px;color:#d9bd7d}
+.seal{width:38px;height:42px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);background:#655033;color:#f0d79d;font-size:20px;flex:none}
+.grand-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.grand-metrics span{padding:7px;background:#ffffff08;border:1px solid #ffffff0d;border-radius:3px;color:#bdb298;font-size:10px;display:flex;justify-content:space-between;gap:6px}
+.grand-metrics b{color:#ead9b5;font-size:11px}
+.grand-meter{height:6px;background:#11130f;border:1px solid #5b5038;border-radius:2px;overflow:hidden;margin:9px 0}
+.grand-meter i{display:block;height:100%;background:linear-gradient(90deg,#697b51,#c1a56a)}
+.grand-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.grand-card button,.route-card button,.crisis-choices button{background:#49402d;border:1px solid #8a7249;border-radius:3px;color:#f0dfb8;padding:8px 10px;font:inherit;font-size:10px;cursor:pointer;margin:3px 3px 3px 0}
+.grand-card button:hover,.route-card button:hover,.crisis-choices button:hover{background:#665333}
+.grand-card button:disabled{opacity:.42;cursor:not-allowed}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.market-row{display:grid;grid-template-columns:1fr auto;gap:4px;padding:10px;background:#ffffff08;border:1px solid #ffffff10;border-radius:3px}
+.market-row span{color:#e1d2b1;font-size:12px}.market-row b{color:#d8b979;font-size:12px}.market-row small{grid-column:1/-1;color:#9e947d;font-size:10px}
+.route-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.route-card{padding:13px;border:1px solid #6b5b3e;background:#29281f;border-radius:4px}
+.route-card>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.route-card>div:first-child b{color:#ead8ae}.route-card>div:first-child small{color:#b4a787;font-size:10px}
+.route-spec{display:grid;gap:5px;margin:10px 0;color:#bdb298;font-size:10px}
+.route-card button{width:100%;margin:0}
+.court-grid,.policy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tech-summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:12px;background:#ffffff08;border:1px solid #6b5b3e;border-radius:4px;color:#e3d3ad;font-size:12px}
+.tech-summary span{color:#c4ad7a}
+.tech-cost{color:#d6bb82;font-size:10px;margin:8px 0}
+.tech-done{border-color:#78875b;background:linear-gradient(145deg,#303728,#20251d)}
+.tech-active{border-color:#c3a15e;box-shadow:inset 0 0 0 1px #c3a15e33}
+.crisis-sheet{padding:16px;border:1px solid #a17b48;background:linear-gradient(145deg,#393022,#242019);border-radius:4px}
+.crisis-sheet>small{color:#d7b777}.crisis-sheet h2{color:#f0dba9;margin:8px 0}.crisis-sheet>p{color:#d0c3a5;line-height:2}
+.crisis-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+.crisis-choices article{padding:12px;background:#171812;border:1px solid #6b5b3e;border-radius:4px}
+.crisis-choices b{color:#e6d3a8;font-size:12px}.crisis-choices p{line-height:1.8;font-size:10px}
+.crisis-choices button{width:100%}
+.empty-state{text-align:center;padding:35px 12px;color:#c5b898}
+.empty-state .seal{margin:0 auto 12px;width:50px;height:56px;font-size:25px}
+.empty-state p{max-width:640px;margin:8px auto;line-height:2;font-size:12px}
+.crisis-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;margin-bottom:12px;background:#493322;border:1px solid #a57b45;border-radius:4px;color:#f0d8a6}
+.crisis-alert button{background:#7c5c32;border:1px solid #c09b5f;border-radius:3px;padding:8px 12px;color:#fff0c8;font:inherit}
+@media(max-width:850px){.tech-grid,.court-grid,.policy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grand-grid,.route-list,.tech-grid,.court-grid,.policy-grid,.crisis-choices{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grand-card{padding:12px}.grand-metrics span{font-size:9px}}
 </style></head><body><div class="app">
 <header class="game-hud">
  <div class="game-brand"><div class="game-crest">♜</div><div><div class="game-title">CROWN</div><div class="game-subtitle">فرمانروایی · عصر پادشاهان</div></div></div>
@@ -136,6 +187,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
  <button data-tab="research"><i>⌘</i><span>دانش و پیشرفت</span></button>
  <button data-tab="council"><i>♟</i><span>مجلس دربار</span></button>
  <button data-tab="governance"><i>⚜</i><span>تاج‌وتخت</span></button>
+ <button data-tab="estates"><i>⌂</i><span>املاک و استان‌ها</span></button>
+ <button data-tab="trade"><i>⇄</i><span>بازار و تجارت</span></button>
+ <button data-tab="houses"><i>⚜</i><span>خاندان‌ها</span></button>
+ <button data-tab="court"><i>♟</i><span>دربار و مناصب</span></button>
+ <button data-tab="technology"><i>⌘</i><span>درخت دانش</span></button>
+ <button data-tab="crises"><i>⚖</i><span>شورای بحران</span></button>
  <button data-tab="chronicle"><i>▤</i><span>سال‌نامه</span></button>
  <span class="menu-spacer"></span><button id="save" class="save-game"><i>⬇</i><span>ذخیره پادشاهی</span></button>
 </nav>
@@ -143,6 +200,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 <main id="screen" class="layout"></main></div><div id="modal-root"></div>
 <div id="toast" class="toast"></div>
 
+<script src="./crown-systems.js"></script>
 <script>
 const $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(Math.floor(n));const seasons=['بهار','تابستان','پاییز','زمستان'];
 const fresh=()=>({day:1,month:0,year:1,hour:8,min:0,run:true,speed:1,tab:'realm',gold:2450,food:1800,pop:24500,stable:76,legitimacy:70,wood:420,stone:320,iron:160,knowledge:0,influence:50,tax:1,foodPolicy:'normal',law:'feudal',orders:[],events:[],research:null,tech:{agri:0,admin:0,commerce:0,education:0},regions:[{name:'پایتخت',kind:'اداری',pop:8500,dev:3,loyalty:78,food:2,gold:12,buildings:['دیوان مرکزی']},{name:'شمال',kind:'معدنی',pop:5200,dev:2,loyalty:69,food:1,gold:4,buildings:['معدن کوچک']},{name:'جنوب',kind:'کشاورزی',pop:6800,dev:2,loyalty:82,food:13,gold:3,buildings:['مزارع']},{name:'شرق',kind:'تجاری',pop:4000,dev:2,loyalty:72,food:2,gold:8,buildings:['کاروان‌سرا']}],countries:[{name:'آرمان',relation:25,power:62,status:'مستقل',trade:false,trust:40},{name:'وِهران',relation:-15,power:78,status:'رقیب',trade:false,trust:25},{name:'سوران',relation:45,power:44,status:'دوست',trade:true,trust:66},{name:'دالوند',relation:5,power:55,status:'مستقل',trade:false,trust:38}],factions:[{name:'اشراف',support:62,grievance:34,desc:'زمین‌داران و خاندان‌های بانفوذ'},{name:'بازرگانان',support:58,grievance:28,desc:'صاحبان بازار و کاروان‌ها'},{name:'کشاورزان',support:71,grievance:22,desc:'روستاییان و تولیدکنندگان غذا'},{name:'روحانیون',support:66,grievance:25,desc:'نهادهای مذهبی و آموزشی'}],advisors:[{name:'اردوان مهر',role:'خزانه‌دار',skill:82,loyalty:88,job:'economy'},{name:'رادمان سپه',role:'فرماندار شمال',skill:74,loyalty:74,job:'north'},{name:'مهرافروز',role:'فرستاده ارشد',skill:79,loyalty:65,job:'diplomacy'},{name:'سورن دادگر',role:'قاضی اعظم',skill:68,loyalty:81,job:'justice'},{name:'ویهان',role:'دانشمند دربار',skill:85,loyalty:77,job:'research'}],stats:{days:0,events:0,buildings:0,agreements:0},government:'feudal',prestige:35,dynasty:{house:'آذرنشان',ruler:'شاه آرمان',heir:'شاهزاده مهراد',heirTrust:65,succession:'eldest'},edicts:{roads:false,granary:false,academy:false},missions:{treasury:false,loyalty:false,learning:false}});
@@ -307,7 +365,33 @@ function randomEvent(){let events=[
  ];let e=events[Math.floor(Math.random()*events.length)];e[2]();log(e[0],e[1])}
 function endDay(){S.day++;daily();if(S.day>30){S.day=1;S.month++;if(S.month===4){S.month=0;S.year++}log('آغاز فصل تازه','فصل '+seasons[S.month]+' آغاز شد.');if(S.month===0)S.regions.forEach(r=>r.pop=Math.round(r.pop*1.001))}render()}
 function tick(){S.min++;if(S.min===60){S.min=0;S.hour++}if(S.hour===24){S.hour=0;endDay()}else renderTop()}
-$('#pause').onclick=()=>{S.run=!S.run;renderTop()};$('#nextDay').onclick=()=>{endDay();toast('یک روز کامل گذشت؛ اقتصاد، مردم و همسایه‌ها به‌روزرسانی شدند.')};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});$('#save').onclick=()=>{localStorage.setItem('crown-save-v2',JSON.stringify(S));toast('پادشاهی ذخیره شد.')};
-try{let v=JSON.parse(localStorage.getItem('crown-save-v2'));if(v)S=Object.assign(fresh(),v)}catch(e){}
+$('#pause').onclick=()=>{S.run=!S.run;renderTop()};$('#nextDay').onclick=()=>{endDay();toast('یک روز کامل گذشت؛ اقتصاد، مردم و همسایه‌ها به‌روزرسانی شدند.')};document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});$('#save').onclick=()=>{localStorage.setItem('crown-save-v3',JSON.stringify(S));toast('پادشاهی ذخیره شد.')};
+try{let v=JSON.parse((localStorage.getItem('crown-save-v3')||localStorage.getItem('crown-save-v2')));if(v)S=Object.assign(fresh(),v)}catch(e){}
+
+/* CROWN full simulation integration — preserve legacy saves and systems */
+CrownSystems.ensure(S);
+const crownLegacyDaily=daily;
+daily=function(){crownLegacyDaily();CrownSystems.daily(S,log);};
+const crownLegacyRender=render;
+render=function(){
+ const extendedTabs=["estates","trade","houses","court","technology","crises"];
+ if(extendedTabs.includes(S.tab)){
+  renderTop();
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===S.tab));
+  $("#screen").innerHTML=CrownSystems.tabHtml(S,S.tab);
+  CrownSystems.bind(S,render,toast,log);
+ }else{
+  crownLegacyRender();
+  if(S.tab==="politics"){
+   $("#screen").insertAdjacentHTML("beforeend",CrownSystems.policiesHtml(S));
+   CrownSystems.bind(S,render,toast,log);
+  }
+  if(S.systems.crisis){
+   $("#screen").insertAdjacentHTML("afterbegin",'<div class="crisis-alert"><span>⚠ بحران سلطنتی: '+S.systems.crisis.title+'</span><button id="openCrisis">بررسی و تصمیم‌گیری</button></div>');
+   $("#openCrisis").onclick=()=>{S.tab="crises";render()};
+  }
+ }
+};
+
 render();let last=performance.now(),acc=0;function loop(now){acc+=(now-last)*S.speed;last=now;if(S.run)while(acc>=1000){tick();acc-=1000}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 </script></body></html>
