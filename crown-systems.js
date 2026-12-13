@@ -212,7 +212,7 @@ function daily(s,log){
   else if(s.gold<90)candidate=CRISES.find(x=>x.id==="royal_debt");
   else if(z.houses.some(h=>h.loyalty<48&&h.ambition>65))candidate=CRISES.find(x=>x.id==="noble_petition");
   else if(z.market.reputation<40||z.provinces[1].unrest>55)candidate=CRISES.find(x=>x.id==="guild_dispute");
-  else if(z.turn%19===0)candidate=pick(CRISES);
+
   if(candidate){z.crisis={id:candidate.id,title:candidate.title,text:candidate.text};log("بحران تازه",candidate.title+"؛ شورای سلطنتی منتظر فرمان توست.");}
  }else if(z.crisisCooldown>0)z.crisisCooldown--;
  z.court.favor=clamp(z.court.favor+(s.stable>65?.05:-.08),0,100);
