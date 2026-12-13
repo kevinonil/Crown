@@ -406,6 +406,10 @@ render=function(){
   CrownSystems.bind(S,render,toast,log);
  }else{
   crownLegacyRender();
+  if(S.tab==="diplomacy"){
+   $("#screen").insertAdjacentHTML("beforeend",CrownSystems.offersHtml(S));
+   document.querySelectorAll("[data-offer]").forEach(b=>b.onclick=()=>{CrownSystems.resolveOffer(S,+b.dataset.id,b.dataset.offer,toast,log);render()});
+  }
   if(S.tab==="politics"){
    $("#screen").insertAdjacentHTML("beforeend",CrownSystems.policiesHtml(S));
    CrownSystems.bind(S,render,toast,log);
