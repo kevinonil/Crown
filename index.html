@@ -31,6 +31,48 @@ body{background:radial-gradient(ellipse at 68% -15%,#3b2d3b 0,#17151d 42%,#0e101
  .nav button{width:65px;min-width:65px;height:52px;flex:none}
  .nav button i{font-size:18px}.nav button span{font-size:9px}
 }
+
+:root{--bg:#171914;--p:#24251e;--p2:#302f25;--line:#625943;--txt:#e8dfc9;--muted:#b3a98f;--gold:#c7a86c;--green:#87966b;--red:#b97865;--blue:#77999a}
+body{background:#171914;color:#e8dfc9}
+.top,.intro,.card,.panel,.nav,.map-tools,.map-caption,.map-legend{background:#24251e!important;background-image:none!important;border-color:#514b3a}
+.top{box-shadow:0 5px 16px #080a07}.intro{background:#302e25!important}
+.card,.panel{box-shadow:inset 0 1px #ffffff08,0 5px 15px #090a07;background:#28291f!important}
+.card strong{color:#d2b77c}
+.crest,.nav-crest,.icon,.avatar{background:#3a382b!important;border:1px solid #796746;color:#e1c68b}
+.btn,.clock button,.speed button,.nav button,.action,.select,.field{background:#343126;border-color:#665b43;color:#e8dfc9}
+.btn.primary,.speed button.active,.nav button.active{background:#665438!important;border-color:#b3955c;color:#fff0c9}
+.nav{background:#211f19!important;border-color:#64583e}.nav button.active{box-shadow:inset 3px 0 #d2b477}.nav button i{color:#d2b477}
+.eyebrow,.goldtxt,.map-caption b{color:#d2b477}.bar{background:#454337}.bar i{background:#89966c}
+.map-shell{background:#263b40;border:1px solid #827657;box-shadow:0 8px 22px #080b09}
+.map-tools{background:#28291f!important;border-bottom:1px solid #5b523e}
+.map-tools-title{align-self:center;color:#c6b88f;font-size:10px;margin-left:5px}
+.map-tools button{background:#373428;border-color:#61563e;color:#d4c8aa}
+.map-tools button.active{background:#6a5738;color:#fff0c7;border-color:#c7a86c}
+.map{display:block;width:100%;height:auto;border:0;background:#263b40;touch-action:pan-y}
+.map .map-land{fill:#667052;stroke:#c0ae7c;stroke-width:3}
+.map .town-hit{cursor:pointer;outline:none}.map .town-halo{fill:#d7bd82;fill-opacity:.13;stroke:#e1c68b;stroke-width:1.5;stroke-dasharray:3 4}
+.map .castle-mark,.map .town-mark{fill:#d8c28e;stroke:#3b3326;stroke-width:2}
+.map .town-hit:hover .town-halo,.map .town-hit:focus .town-halo{fill-opacity:.4;stroke-width:3}
+.map .town-label{fill:#f1e4c4;font:bold 16px Vazirmatn,Tahoma;text-anchor:middle;paint-order:stroke;stroke:#26372f;stroke-width:4;pointer-events:none}
+.map-place-names{fill:#d0c29e;font:italic 14px Vazirmatn,Tahoma;text-anchor:middle;opacity:.85}
+.map .compass{fill:#d8c28e;stroke:#4a3c2b;stroke-width:1}.map .compass text,.map-scale text{fill:#e2d4b0;font:11px Vazirmatn,Tahoma;text-anchor:middle}
+.map-scale{fill:none;stroke:#e1d3ad;stroke-width:2}.map-scale text{stroke:none}
+.map-political .province-borders{stroke:#f0d7a1;stroke-width:3}.map-political .map-land{fill:#74705b}
+.map-loyalty .map-land{fill:#777052}.map-economy .farmland{opacity:1;filter:brightness(1.25)}
+.map-resources .mountain-range,.map-resources .forest-belt{filter:drop-shadow(0 0 4px #d5bd79)}
+.map-caption,.map-legend{background:#29291f!important;color:#c6b99b}.map-legend{border-top:1px solid #5b523e}.map-legend i{border:1px solid #c7b78f}
+#modal-root:empty{display:none}
+.game-modal-backdrop{position:fixed;inset:0;z-index:60;background:#080a08c9;display:grid;place-items:center;padding:18px}
+.game-modal{width:min(520px,100%);max-height:min(82vh,720px);overflow:auto;background:#29291f;border:1px solid #9a8050;border-radius:17px;box-shadow:0 20px 70px #000b;color:#e8dfc9}
+.game-modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;border-bottom:1px solid #5c523e;background:#343126}
+.game-modal-head h2{font-size:18px}.game-modal-head small{color:#c4b58e}
+.game-modal-body{padding:16px}.game-modal-close{background:#4a4030;border:1px solid #89734d;color:#f0dfb8;border-radius:9px;padding:7px 12px;font:inherit}
+.province-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.province-stat{background:#353327;border:1px solid #5d543f;border-radius:11px;padding:10px}
+.province-stat small{display:block;color:#b9ad91;font-size:10px}.province-stat b{display:block;color:#e0c58d;font-size:17px}
+.province-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.province-actions button{background:#393528;border:1px solid #766343;color:#eee2c8;border-radius:11px;padding:11px;text-align:right;font:inherit}
+@media(max-width:600px){.map-tools{gap:4px}.map-tools-title{display:none}.map-tools button{flex:1;min-width:17%;padding:7px 4px;font-size:10px}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="crest">♜</div><div><b>CROWN</b><br><small>شبیه‌ساز پادشاهی · نسخه ۰.۲</small></div></div><div class="clock"><div><b id="date">روز ۱ · بهار · سال ۱</b><br><small id="time">۰۸:۰۰</small></div><button id="pause">Ⅱ</button><button id="nextDay" class="btn primary">روز بعد ⏭</button><div class="speed"><button class="active" data-speed="1">۱×</button><button data-speed="2">۲×</button><button data-speed="4">۴×</button><button data-speed="8">۸×</button></div></div></header>
 <section class="intro"><div><p class="eyebrow">گزارش سلطنتی</p><h1>پادشاهی تو، داستان تو</h1><small>هر تصمیم، پیامدی برای خزانه، مردم و جایگاه سلطنت دارد.</small></div><span class="status" id="status">● در حال اجرا</span></section>
@@ -40,7 +82,7 @@ body{background:radial-gradient(ellipse at 68% -15%,#3b2d3b 0,#17151d 42%,#0e101
 <article class="card"><span>جمعیت</span><strong id="pop">۲۴٬۵۰۰</strong><small>نفر</small></article>
 <article class="card"><span>ثبات حکومت</span><strong id="stable">۷۶٪</strong><small id="legitimacy">مشروعیت ۷۰٪</small></article></section>
 <div class="substats"><span class="pill">🪵 چوب: <b id="wood">۴۲۰</b></span><span class="pill">🪨 سنگ: <b id="stone">۳۲۰</b></span><span class="pill">⛓ آهن: <b id="iron">۱۶۰</b></span><span class="pill">📚 دانش: <b id="knowledge">۰</b></span><span class="pill">⭐ نفوذ: <b id="influence">۵۰</b></span></div>
-<main id="screen" class="layout"></main></div>
+<main id="screen" class="layout"></main></div><div id="modal-root"></div>
 <nav class="nav"><div class="nav-title"><div class="nav-crest">♜</div><div><b>CROWN</b><small>فرمانروایی</small></div></div><div class="nav-group">مدیریت قلمرو</div><button data-tab="realm" class="active"><i>♜</i><span>قلمرو</span></button><button data-tab="economy"><i>◈</i><span>اقتصاد</span></button><button data-tab="politics"><i>⚖</i><span>سیاست</span></button><div class="nav-group">جهان و پیشرفت</div><button data-tab="diplomacy"><i>✉</i><span>دیپلماسی</span></button><button data-tab="research"><i>⌘</i><span>پژوهش</span></button><button data-tab="council"><i>♟</i><span>دربار</span></button><button data-tab="chronicle"><i>▤</i><span>سال‌نامه</span></button><div class="nav-spacer"></div><button id="save"><i>⬇</i><span>ذخیره بازی</span></button><div class="nav-foot">نسخه ۰.۳ · سلطنت پایدار</div></nav><div id="toast" class="toast"></div>
 <script>
 const $=s=>document.querySelector(s),fa=n=>new Intl.NumberFormat('fa-IR').format(Math.floor(n));const seasons=['بهار','تابستان','پاییز','زمستان'];
@@ -55,40 +97,28 @@ function bar(n){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(1
 
 let mapMode='terrain';
 function mapHTML(){
- const modes=[['terrain','زمین'],['political','سیاسی'],['loyalty','وفاداری'],['economy','اقتصاد'],['resources','منابع']];
- return '<div class="map-shell"><div class="map-tools">'+modes.map(m=>'<button data-mapmode="'+m[0]+'" class="'+(mapMode===m[0]?'active':'')+'">'+m[1]+'</button>').join('')+'</div>'+
- '<svg class="map map-'+mapMode+'" viewBox="0 0 760 510" role="img" aria-label="نقشه تعاملی پادشاهی">'+
- '<defs><pattern id="parchment" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 19Q10 10 20 19T40 19M19 0Q10 10 19 20T19 40" fill="none" stroke="#71806b" stroke-width=".6" opacity=".16"/></pattern><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs>'+
- '<rect width="760" height="510" fill="#192b2b"/><rect width="760" height="510" fill="url(#parchment)"/>'+
- '<path d="M0 0H760V510H0Z" fill="#203638"/><path d="M0 390Q120 355 210 390T420 385T760 405V510H0Z" fill="#274548"/>'+
- '<path class="land-shadow" d="M103 62L210 38 300 56 370 34 473 60 586 50 660 118 636 205 677 278 626 379 541 435 424 457 323 434 226 461 116 410 75 318 91 231 61 151Z"/>'+
- '<path class="land-base" d="M103 62L210 38 300 56 370 34 473 60 586 50 660 118 636 205 677 278 626 379 541 435 424 457 323 434 226 461 116 410 75 318 91 231 61 151Z"/>'+
- '<g class="provinces">'+
- '<path class="region '+(0===-1?'selected':'')+'" data-region="0" d="M103 62L210 38 300 56 370 34 410 126 365 208 270 223 190 185 91 231 61 151Z"/>'+
- '<path class="region" data-region="1" d="M370 34L473 60 586 50 660 118 636 205 677 278 550 280 475 229 410 126Z"/>'+
- '<path class="region" data-region="2" d="M91 231L190 185 270 223 365 208 395 316 323 434 226 461 116 410 75 318Z"/>'+
- '<path class="region" data-region="3" d="M365 208L410 126 475 229 550 280 677 278 626 379 541 435 424 457 323 434 395 316Z"/>'+
- '</g>'+
- '<g class="terrain-details"><g>'+Array.from({length:7},(_,i)=>'<path class="mountain" d="M'+(130+i*31)+' '+(95+(i%2)*18)+'l18 -36 18 36z"/><path class="mountain-shadow" d="M'+(148+i*31)+' '+(59+(i%2)*18)+'l18 36h-18z"/>').join('')+'</g>'+
- '<g>'+[[515,115],[550,145],[585,120],[610,160],[490,170],[135,300],[165,330],[195,300],[220,355],[250,390],[500,350],[540,380],[580,340]].map(p=>'<path class="forest" d="M'+p[0]+' '+p[1]+'l-13 22h26z M'+p[0]+' '+(p[1]+10)+'l-16 24h32z"/>').join('')+'</g>'+
- '<path class="river" d="M295 45Q270 112 320 158T335 270Q300 330 345 420"/><path class="river-edge" d="M295 45Q270 112 320 158T335 270Q300 330 345 420"/>'+
- '<path class="river" d="M560 65Q520 120 545 170T520 260Q500 300 470 335" style="stroke-width:4;opacity:.65"/>'+
- '<path class="road" d="M210 130Q285 165 335 190T500 245Q520 310 565 370"/><path class="road" d="M210 130Q190 245 190 330T345 420"/>'+
- '</g>'+
- '<g class="economy-dots"><circle cx="210" cy="130" r="15" fill="#e2bf68"/><circle cx="510" cy="175" r="12" fill="#e2bf68"/><circle cx="190" cy="330" r="12" fill="#e2bf68"/><circle cx="565" cy="370" r="13" fill="#e2bf68"/></g>'+
- '<g class="resource-marks"><text x="440" y="100" font-size="24">◆</text><text x="150" y="260" font-size="24">♣</text><text x="590" y="320" font-size="24">◆</text><text x="270" y="410" font-size="24">♣</text></g>'+
- '<g><circle class="city" cx="210" cy="130" r="13"/><path class="city-core" d="M204 130h12m-6-6v12"/><circle class="city" cx="510" cy="175" r="8"/><circle class="city" cx="190" cy="330" r="8"/><circle class="city" cx="565" cy="370" r="8"/></g>'+
- '<g><text class="map-label" x="210" y="170">پایتخت</text><text class="map-label" x="510" y="215">شمال</text><text class="map-label" x="190" y="370">جنوب</text><text class="map-label" x="565" y="410">شرق</text><text class="small-label" x="335" y="105">رود سپید</text><text class="small-label" x="555" y="90">کوهستان مه‌آلود</text><text class="small-label" x="125" y="425">دشت‌های جنوبی</text><text class="small-label" x="430" y="475">جنگل کهن</text></g>'+
- '<g transform="translate(705 55)"><path class="compass" d="M0 0L-11 34 0 27 11 34Z"/><text class="small-label" x="0" y="-8">شمال</text></g></svg>'+
- '<div class="map-caption"><span><b>نقشه سلطنتی</b> · برای بررسی هر استان روی آن بزن</span><span>۴ استان · ۲ رود · ۱ رشته‌کوه</span></div>'+
- '<div class="map-legend"><span><i style="background:#77a9ad"></i>رودخانه</span><span><i style="background:#d2b77d"></i>راه شاهی</span><span><i style="background:#769071"></i>جنگل</span><span><i style="background:#aaa18a"></i>کوهستان</span></div></div>';
+ const modes=[['terrain','طبیعت'],['political','استان‌ها'],['loyalty','وفاداری'],['economy','اقتصاد'],['resources','منابع']];
+ return '<div class="map-shell"><div class="map-tools"><span class="map-tools-title">لایه نقشه</span>'+modes.map(m=>'<button data-mapmode="'+m[0]+'" class="'+(mapMode===m[0]?'active':'')+'">'+m[1]+'</button>').join('')+'</div>'+
+ '<svg class="map map-'+mapMode+'" viewBox="0 0 900 600" role="img" aria-label="نقشه جغرافیایی پادشاهی"><defs><pattern id="seaGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#78908a" stroke-width=".6" opacity=".22"/></pattern><pattern id="landGrain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r=".8" fill="#6d7455" opacity=".25"/><circle cx="14" cy="13" r=".6" fill="#c0ad7b" opacity=".22"/></pattern><pattern id="fields" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16L16 0M-4 4L4 -4M12 20L20 12" stroke="#b3a16d" stroke-width="1" opacity=".35"/></pattern></defs>'+
+ '<rect width="900" height="600" fill="#263b40"/><rect width="900" height="600" fill="url(#seaGrid)"/>'+
+ '<path class="map-land" d="M72 110L142 78 205 91 252 54 329 72 382 49 451 83 508 69 571 98 645 76 716 117 785 105 837 166 819 225 850 284 811 344 830 408 774 466 710 492 649 548 566 535 501 564 431 536 367 557 298 521 236 539 171 494 115 452 88 381 52 326 83 263 49 196Z"/>'+
+ '<path d="M72 110L142 78 205 91 252 54 329 72 382 49 451 83 508 69 571 98 645 76 716 117 785 105 837 166 819 225 850 284 811 344 830 408 774 466 710 492 649 548 566 535 501 564 431 536 367 557 298 521 236 539 171 494 115 452 88 381 52 326 83 263 49 196Z" fill="url(#landGrain)" pointer-events="none"/>'+
+ '<g fill="none" stroke="#b4a477" stroke-width="1.1" opacity=".35"><path d="M110 160Q220 100 325 133T520 130T740 158M96 184Q215 126 330 157T530 153T780 184M95 210Q205 154 330 184T540 177T800 213M120 420Q235 360 340 392T540 390T760 420M140 448Q245 390 350 420T550 418T745 448M160 476Q260 425 365 449T560 447T720 474"/><path d="M565 115Q610 160 600 220T650 320M590 105Q640 160 630 225T680 320M615 96Q665 155 655 230T705 325"/></g>'+
+ '<g class="province-borders" fill="none" stroke="#d0bd8b" stroke-width="2.2" stroke-dasharray="7 5"><path d="M250 54Q275 140 315 205T365 330Q350 430 367 557M382 49Q405 140 430 205T470 340Q490 450 501 564M508 69Q520 150 560 220T600 360Q620 450 649 548M83 263Q210 250 315 205T560 220Q690 235 819 225M88 381Q220 360 365 330T600 360Q715 375 830 408"/></g>'+
+ '<g fill="#8b8978" stroke="#d1c5a5" stroke-width="2"><path d="M585 126l24 -52 24 52-24 -16zM628 145l27 -62 27 62-27 -20zM676 132l23 -54 23 54-23 -17zM721 160l26 -59 26 59-26 -18zM560 180l20 -45 20 45-20 -13zM646 205l22 -50 22 50-22 -15zM705 215l24 -53 24 53-24 -16z"/></g>'+
+ '<g fill="#314d3c" stroke="#708365" stroke-width="1"><path d="M95 292l-12 22h24zM125 310l-13 25h26zM155 292l-12 22h24zM185 325l-13 25h26zM215 302l-12 22h24zM245 332l-13 25h26zM275 308l-12 22h24zM310 344l-13 25h26zM730 350l-12 22h24zM760 370l-13 25h26zM790 345l-12 22h24zM700 390l-13 25h26zM745 415l-12 22h24zM785 420l-13 25h26zM675 440l-12 22h24z"/></g>'+
+ '<path class="farmland" d="M105 405Q175 365 260 400L285 475Q205 505 145 465Z" fill="url(#fields)" stroke="#b09a66" stroke-width="1.4"/>'+
+ '<g><path d="M330 65Q300 130 360 190T390 300Q360 385 420 500" fill="none" stroke="#b8b08d" stroke-width="13" opacity=".55"/><path class="river" d="M330 65Q300 130 360 190T390 300Q360 385 420 500M610 100Q570 160 600 220T560 330Q535 390 490 430M150 180Q220 210 260 260T360 300" fill="none" stroke="#6fa5a5" stroke-width="6"/><path class="roads" d="M208 210Q280 230 360 190T520 154Q570 250 565 340M208 210Q180 290 180 370T310 455Q360 450 420 500M520 154Q590 230 690 280T770 390M360 190Q410 250 470 340" fill="none" stroke="#c6a978" stroke-width="3" stroke-linecap="round"/></g>'+
+ '<g class="settlements"><g class="town-hit" data-region="0" role="button" tabindex="0"><circle class="town-halo" cx="208" cy="210" r="23"/><path class="castle-mark" d="M194 218v-20h5v-7h6v7h6v-7h6v7h5v20z"/><text class="town-label" x="208" y="249">پایتخت</text></g><g class="town-hit" data-region="1" role="button" tabindex="0"><circle class="town-halo" cx="520" cy="154" r="18"/><path class="town-mark" d="M511 160v-14h18v14zM514 146v-5h4v5m4 0v-5h4v5"/><text class="town-label" x="520" y="183">دژ شمالی</text></g><g class="town-hit" data-region="2" role="button" tabindex="0"><circle class="town-halo" cx="180" cy="370" r="18"/><path class="town-mark" d="M171 376v-12l9 -7 9 7v12z"/><text class="town-label" x="180" y="399">بازار جنوب</text></g><g class="town-hit" data-region="3" role="button" tabindex="0"><circle class="town-halo" cx="565" cy="340" r="18"/><path class="town-mark" d="M555 346v-12h20v12zM558 334v-5h4v5m6 0v-5h4v5"/><text class="town-label" x="565" y="369">بندر شرقی</text></g></g>'+
+ '<g class="map-place-names"><text x="620" y="245">رشته‌کوه سپید</text><text x="225" y="440">دشت حاصل‌خیز</text><text x="735" y="470">جنگل کهن</text><text x="370" y="115">رود شاهی</text></g><g transform="translate(850 60)" class="compass"><path d="M0 0L-10 34 0 27 10 34Z"/><text x="0" y="-8">شمال</text></g><g class="map-scale"><path d="M42 550h100m-100 -5v10m50 -7v7m50 -10v10"/><text x="92" y="540">۰ — ۵۰ — ۱۰۰ فرسنگ</text></g></svg>'+
+ '<div class="map-caption"><span><b>نقشه جغرافیایی قلمرو</b> · شهر یا محدوده هر استان را انتخاب کن</span><span>مقیاس تقریبی · شمال در بالا</span></div><div class="map-legend"><span><i style="background:#6fa5a5"></i>رودخانه</span><span><i style="background:#c6a978"></i>راه شاهی</span><span><i style="background:#314d3c"></i>جنگل</span><span><i style="background:#8b8978"></i>کوهستان</span><span><i style="background:#d7bd82"></i>آبادی</span></div></div>';
 }
 function render(){
  renderTop();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===S.tab));
  let out='';
  if(S.tab==='realm'){
  const regs=S.regions.map((r,i)=>'<div class="region-row"><div><b>'+r.name+'</b><small> · '+r.kind+' · جمعیت '+fmt(r.pop)+'</small><div class="mutedline">توسعه '+fmt(r.dev)+' · وفاداری '+fmt(r.loyalty)+'٪</div>'+bar(r.loyalty)+'</div><button data-region="'+i+'">مدیریت ←</button></div>').join('');
- out=panel('نقشه و استان‌ها','قلمرو سلطنتی',mapHTML()+' viewBox="0 0 640 330"><rect width="640" height="330" rx="16" fill="#1b2926"/><path d="M0 260Q150 220 260 260T640 270V330H0Z" fill="#233d3a"/><path class="region" data-region="0" d="M75 45L300 25L345 150L245 185L90 160Z"/><path class="region" data-region="1" d="M300 25L555 50L590 180L345 150Z"/><path class="region" data-region="2" d="M90 160L245 185L345 150L390 295L150 310L45 250Z"/><path class="region" data-region="3" d="M345 150L590 180L565 290L390 295Z"/><g><text x="205" y="105">پایتخت</text><text x="445" y="105">شمال</text><text x="210" y="260">جنوب</text><text x="475" y="245">شرق</text></g><div class="cols"><div>'+regs+'</div><div><h3>نظرة کلی قلمرو</h3><p class="mutedline">چهار استان با تولید و وفاداری متفاوت. هر استان را جداگانه توسعه بده؛ تمرکز بیش از حد روی پایتخت می‌تواند استان‌های دورتر را ناراضی کند.</p><div class="pill">میانگین وفاداری: '+fmt(S.regions.reduce((a,r)=>a+r.loyalty,0)/4)+'٪</div><div class="pill">توسعه کل: '+fmt(S.regions.reduce((a,r)=>a+r.dev,0))+'</div></div></div>');
+ out=panel('نقشه و استان‌ها','اطلس قلمرو',mapHTML()+'<div class="cols" style="margin-top:12px"><div>'+regs+'</div><div><h3>وضعیت سرزمین‌ها</h3><p class="mutedline">مرزهای استانی، راه‌های شاهی، آبراهه‌ها، رشته‌کوه و نواحی کشت در نقشه مشخص شده‌اند. نشان شهرها را انتخاب کن تا دفتر مدیریت همان استان باز شود.</p><div class="pill">میانگین وفاداری: '+fmt(S.regions.reduce((a,r)=>a+r.loyalty,0)/4)+'٪</div><div class="pill">توسعه کل: '+fmt(S.regions.reduce((a,r)=>a+r.dev,0))+'</div></div></div>');
  out+=panel('فرمان‌های اجرایی','تصمیم‌های روزمره','<div class="actions">'+btn('ساخت انبار غله','هزینه ۱۲۰ طلا، ۶۰ چوب · ۳ روز','granary','＋')+btn('ساخت مدرسه','هزینه ۱۸۰ طلا، ۸۰ سنگ · ۵ روز','school','＋')+btn('بهبود راه‌ها','هزینه ۱۴۰ طلا، ۷۰ سنگ · ۴ روز','road','＋')+btn('کارگاه تولیدی','هزینه ۱۶۰ طلا، ۵۰ چوب · ۴ روز','workshop','＋')+btn('برگزاری جشن عمومی','هزینه ۹۰ طلا · افزایش رضایت','festival','＋')+btn('سرشماری سراسری','هزینه ۷۰ طلا · ۳ روز','census','＋')+'</div><div id="orders" class="mutedline">'+ordersHTML()+'</div>');
  }
  if(S.tab==='economy'){
@@ -119,10 +149,26 @@ function render(){
  $('#screen').innerHTML=out;bindScreen();
 }
 function ordersHTML(){return S.orders.length?'<h3>صف ساخت‌وساز و فرمان‌ها</h3>'+S.orders.map(o=>'<div class="listrow"><span>'+o.name+'</span><b>'+fmt(o.left)+' روز باقی‌مانده</b></div>').join(''):'<p class="mutedline">در حال حاضر دستوری در صف نیست.</p>'}
+
+function openProvince(i){
+ const r=S.regions[i];if(!r)return;const root=$('#modal-root');
+ root.innerHTML='<div class="game-modal-backdrop" data-modal-backdrop><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="province-title"><header class="game-modal-head"><div><small>دفتر ایالتی · استان '+fa(i+1)+'</small><h2 id="province-title">'+r.name+'</h2></div><button class="game-modal-close" data-modal-close>بستن ✕</button></header><div class="game-modal-body"><p class="mutedline">'+r.kind+' · مرکز اداری این ناحیه</p><div class="province-stat-grid"><div class="province-stat"><small>جمعیت</small><b>'+fmt(r.pop)+'</b></div><div class="province-stat"><small>وفاداری</small><b>'+fmt(r.loyalty)+'٪</b></div><div class="province-stat"><small>توسعه</small><b>'+fmt(r.dev)+'</b></div></div><h3>ساختمان‌ها و زیرساخت</h3><p class="mutedline">'+(r.buildings.length?r.buildings.join('، '):'ساختمان ویژه‌ای ثبت نشده است.')+'</p><div class="province-actions"><button data-prov-action="develop">🏗 توسعه استان <small> · ۱۶۰ طلا و ۵۰ چوب</small></button><button data-prov-action="tax">⚖ کاهش فشار مالیاتی <small> · ۷۰ طلا</small></button><button data-prov-action="food">🌾 ذخیره آذوقه <small> · ۱۰۰ طلا</small></button></div></div></section></div>';
+ root.querySelector('[data-modal-close]').onclick=()=>root.innerHTML='';
+ root.querySelector('[data-modal-backdrop]').onclick=e=>{if(e.target===e.currentTarget)root.innerHTML=''};
+ root.querySelectorAll('[data-prov-action]').forEach(b=>b.onclick=()=>provinceAction(i,b.dataset.provAction));
+}
+function provinceAction(i,kind){
+ const r=S.regions[i];if(!r)return;
+ if(kind==='develop'){if(S.gold<160||S.wood<50)return toast('برای توسعه استان منابع کافی نیست.');S.gold-=160;S.wood-=50;r.dev++;r.loyalty=Math.max(0,r.loyalty-2);log('توسعه استان',r.name+' یک سطح توسعه یافت.');toast('زیرساخت استان توسعه یافت.')}
+ if(kind==='tax'){if(S.gold<70)return toast('طلا کافی نیست.');S.gold-=70;r.loyalty=Math.min(100,r.loyalty+9);S.stable=Math.min(100,S.stable+1);log('تخفیف مالیاتی','فشار مالیاتی در '+r.name+' کاهش یافت.');toast('مالیات محلی کاهش یافت.')}
+ if(kind==='food'){if(S.gold<100)return toast('طلا کافی نیست.');S.gold-=100;S.food+=90;log('ذخیره استانی','برای '+r.name+' آذوقه ذخیره شد.');toast('آذوقه به انبار استان افزوده شد.')}
+ $('#modal-root').innerHTML='';render();
+}
+
 function bindScreen(){
  document.querySelectorAll('[data-mapmode]').forEach(b=>b.onclick=()=>{mapMode=b.dataset.mapmode;render()});
  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>action(b.dataset.act));
- document.querySelectorAll('[data-region]').forEach(b=>b.onclick=()=>{let i=+b.dataset.region,r=S.regions[i];if(r){let choice=prompt(r.name+'\n۱: توسعه استان (۱۶۰ طلا، ۵۰ چوب)\n۲: کاهش مالیات محلی (بهبود وفاداری)\n۳: سرمایه‌گذاری انبار غذا\nعدد گزینه را وارد کن:');if(choice==='1'){if(S.gold>=160&&S.wood>=50){S.gold-=160;S.wood-=50;r.dev++;r.loyalty=Math.max(0,r.loyalty-2);log('توسعه استان',r.name+' یک سطح توسعه یافت.');toast('استان توسعه یافت.')}else toast('منابع کافی نیست.')}else if(choice==='2'){if(S.gold>=70){S.gold-=70;r.loyalty=Math.min(100,r.loyalty+9);S.stable=Math.min(100,S.stable+1);log('تخفیف مالیاتی', 'فشار مالیاتی در '+r.name+' کاهش یافت.')}else toast('طلا کافی نیست.')}else if(choice==='3'){if(S.gold>=100){S.gold-=100;S.food+=90;log('ذخیره استانی','برای '+r.name+' آذوقه ذخیره شد.')}else toast('طلا کافی نیست.')}render() }});
+ document.querySelectorAll('[data-region]').forEach(b=>{const open=()=>openProvince(+b.dataset.region);b.onclick=open;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}});
  document.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{let f=S.factions[+b.dataset.faction];if(S.influence>=15){S.influence-=15;f.grievance=Math.max(0,f.grievance-14);f.support=Math.min(100,f.support+7);log('مذاکره با '+f.name,'شورای سلطنتی بخشی از خواسته‌های این گروه را پذیرفت.');render()}else toast('نفوذ کافی نداری.')});
  document.querySelectorAll('[data-dip]').forEach(b=>b.onclick=()=>diplomacy(b.dataset.dip,+b.dataset.id));
  document.querySelectorAll('[data-tech]').forEach(b=>b.onclick=()=>startTech(b.dataset.tech));
