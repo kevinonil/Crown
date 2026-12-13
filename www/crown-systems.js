@@ -16,7 +16,11 @@ const PROVINCES=[
  {name:"دشت سپید",kind:"کشاورزی",terrain:"دشت",specialty:"grain",pop:6100,dev:2,loyalty:76,prosperity:62},
  {name:"بندر مهتاب",kind:"بندری",terrain:"ساحل",specialty:"cloth",pop:4700,dev:2,loyalty:71,prosperity:67},
  {name:"دره آهن",kind:"معدنی",terrain:"کوهستان",specialty:"iron",pop:3900,dev:2,loyalty:68,prosperity:55},
- {name:"باغستان",kind:"باغداری",terrain:"تپه‌زار",specialty:"wine",pop:4300,dev:2,loyalty:81,prosperity:70}
+ {name:"باغستان",kind:"باغداری",terrain:"تپه‌زار",specialty:"wine",pop:4300,dev:2,loyalty:81,prosperity:70},
+ {name:"جنگل کهن",kind:"جنگلی",terrain:"جنگل",specialty:"timber",pop:3500,dev:2,loyalty:74,prosperity:60},
+ {name:"مراتع بلند",kind:"دامداری",terrain:"مرتع",specialty:"livestock",pop:2800,dev:2,loyalty:79,prosperity:65},
+ {name:"نمکزار سپید",kind:"معدنی",terrain:"کویری",specialty:"salt",pop:2200,dev:1,loyalty:67,prosperity:52},
+ {name:"شهر آهنگران",kind:"صنعتی",terrain:"دشت",specialty:"tools",pop:5100,dev:3,loyalty:73,prosperity:64}
 ];
 const HOUSES=[
  {id:"mehr",name:"خاندان مهرآیین",seat:"دشت سپید",land:18,influence:64,loyalty:73,ambition:42,wealth:68,traits:"زمین‌دار، محافظه‌کار",rival:"soren"},
@@ -161,6 +165,7 @@ function daily(s,log){
   if(p.specialty==="grain"){z.goods.grain+=output;s.food+=Math.max(0,output-2)}
   if(p.specialty==="iron"){z.goods.iron+=output;s.iron+=Math.max(0,output-1)}
   if(p.specialty==="timber"){z.goods.timber+=output;s.wood+=Math.max(0,output-1)}
+  if(p.specialty!=="grain"&&p.specialty!=="iron"&&p.specialty!=="timber"&&GOODS[p.specialty])z.goods[p.specialty]=(z.goods[p.specialty]||0)+output
   p.stocks.grain=Math.max(0,(p.stocks.grain||0)-Math.ceil(r.pop/4500));
   const foodNeed=Math.ceil(r.pop/3200),localFood=p.stocks.grain;
   if(localFood<foodNeed){p.prosperity=clamp(p.prosperity-.7,0,100);p.unrest=clamp(p.unrest+1,0,100);r.loyalty=clamp(r.loyalty-.25,0,100)}
@@ -243,6 +248,14 @@ ensure=function(s){
  const out=ensureBase(s);
  if(s.systems){
   s.systems.construction=s.systems.construction||[];
+  PROVINCES.forEach((p,i)=>{
+   if(!s.regions.some(r=>r.name===p.name)){
+    const index=s.regions.length,id="province_expansion_"+i;
+    const r={id,name:p.name,kind:p.kind,terrain:p.terrain,specialty:p.specialty,pop:p.pop,dev:p.dev,loyalty:p.loyalty,food:2,gold:5,buildings:[],prosperity:p.prosperity,unrest:100-p.loyalty,stocks:{grain:100,timber:25,stone:20,iron:10}};
+    s.regions.push(r);
+    s.systems.provinces.push({id,name:p.name,terrain:p.terrain,specialty:p.specialty,prosperity:p.prosperity,unrest:r.unrest,stocks:r.stocks,buildings:r.buildings,buildingTypes:[],tax:1,governor:null,investment:0});
+   }
+  });
   s.systems.provinces.forEach(p=>{p.buildingTypes=p.buildingTypes||[]});
  }
  return out;
