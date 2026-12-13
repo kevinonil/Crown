@@ -162,9 +162,9 @@ function daily(s,log){
   const r=s.regions[i],base=2+Math.floor(r.dev*.8)+(z.tech.crop||0),bonus=z.policies.includes("grain")?2:0;
   const output=base+bonus+(p.specialty==="grain"?3:p.specialty==="iron"?2:1);
   p.stocks[p.specialty]=(p.stocks[p.specialty]||0)+output;
-  if(p.specialty==="grain"){z.goods.grain+=output;s.food+=Math.max(0,output-2)}
-  if(p.specialty==="iron"){z.goods.iron+=output;s.iron+=Math.max(0,output-1);const stoneByproduct=Math.floor(output*.3);z.goods.stone+=stoneByproduct;s.stone+=stoneByproduct}
-  if(p.specialty==="timber"){z.goods.timber+=output;s.wood+=Math.max(0,output-1)}
+  if(p.specialty==="grain"){z.goods.grain+=output;}
+  if(p.specialty==="iron"){z.goods.iron+=output;s.iron+=Math.max(0,Math.floor(output*.5));const stoneByproduct=Math.floor(output*.2);z.goods.stone+=stoneByproduct;s.stone+=stoneByproduct}
+  if(p.specialty==="timber"){z.goods.timber+=output;s.wood+=Math.max(0,Math.floor(output*.5))}
   if(p.specialty!=="grain"&&p.specialty!=="iron"&&p.specialty!=="timber"&&GOODS[p.specialty])z.goods[p.specialty]=(z.goods[p.specialty]||0)+output
   p.stocks.grain=Math.max(0,(p.stocks.grain||0)-Math.ceil(r.pop/4500));
   const foodNeed=Math.ceil(r.pop/3200);if(p.stocks.grain<foodNeed&&z.goods.grain>0){const transfer=Math.min(foodNeed*2,z.goods.grain);p.stocks.grain+=transfer;z.goods.grain-=transfer;}const localFood=p.stocks.grain;
