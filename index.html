@@ -165,6 +165,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 .crisis-alert button{background:#7c5c32;border:1px solid #c09b5f;border-radius:3px;padding:8px 12px;color:#fff0c8;font:inherit}
 @media(max-width:850px){.tech-grid,.court-grid,.policy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grand-grid,.route-list,.tech-grid,.court-grid,.policy-grid,.crisis-choices{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grand-card{padding:12px}.grand-metrics span{font-size:9px}}
+
+.build-controls{display:flex;gap:6px;margin-top:10px;align-items:stretch}
+.build-controls select{flex:1;min-width:0;background:#191a14;border:1px solid #746342;border-radius:3px;color:#e3d3ad;padding:8px;font:inherit;font-size:10px}
+.build-controls button{max-width:45%;background:#655033;border:1px solid #b0925c;border-radius:3px;color:#f5e5c1;padding:8px;font:inherit;font-size:10px}
+.market-actions{grid-column:1/-1;display:flex;gap:5px}
+.market-actions button{flex:1;background:#49402d;border:1px solid #8a7249;border-radius:3px;color:#f0dfb8;padding:6px;font:inherit;font-size:10px}
+.market-actions button:hover,.build-controls button:hover{background:#78603a}
+@media(max-width:600px){.build-controls{flex-direction:column}.build-controls button{max-width:none}}
 </style></head><body><div class="app">
 <header class="game-hud">
  <div class="game-brand"><div class="game-crest">♜</div><div><div class="game-title">CROWN</div><div class="game-subtitle">فرمانروایی · عصر پادشاهان</div></div></div>
@@ -235,7 +243,7 @@ function render(){
  let out='';
  if(S.tab==='realm'){
  const regs=S.regions.map((r,i)=>'<div class="region-row"><div><b>'+r.name+'</b><small> · '+r.kind+' · جمعیت '+fmt(r.pop)+'</small><div class="mutedline">توسعه '+fmt(r.dev)+' · وفاداری '+fmt(r.loyalty)+'٪</div>'+bar(r.loyalty)+'</div><button data-region="'+i+'">مدیریت ←</button></div>').join('');
- out=panel('نقشه و استان‌ها','اطلس قلمرو',mapHTML()+'<div class="cols" style="margin-top:12px"><div>'+regs+'</div><div><h3>وضعیت سرزمین‌ها</h3><p class="mutedline">مرزهای استانی، راه‌های شاهی، آبراهه‌ها، رشته‌کوه و نواحی کشت در نقشه مشخص شده‌اند. نشان شهرها را انتخاب کن تا دفتر مدیریت همان استان باز شود.</p><div class="pill">میانگین وفاداری: '+fmt(S.regions.reduce((a,r)=>a+r.loyalty,0)/4)+'٪</div><div class="pill">توسعه کل: '+fmt(S.regions.reduce((a,r)=>a+r.dev,0))+'</div></div></div>');
+ out=panel('نقشه و استان‌ها','اطلس قلمرو',mapHTML()+'<div class="cols" style="margin-top:12px"><div>'+regs+'</div><div><h3>وضعیت سرزمین‌ها</h3><p class="mutedline">مرزهای استانی، راه‌های شاهی، آبراهه‌ها، رشته‌کوه و نواحی کشت در نقشه مشخص شده‌اند. نشان شهرها را انتخاب کن تا دفتر مدیریت همان استان باز شود.</p><div class="pill">میانگین وفاداری: '+fmt(S.regions.reduce((a,r)=>a+r.loyalty,0)/S.regions.length)+'٪</div><div class="pill">توسعه کل: '+fmt(S.regions.reduce((a,r)=>a+r.dev,0))+'</div></div></div>');
  out+=panel('فرمان‌های اجرایی','تصمیم‌های روزمره','<div class="actions">'+btn('ساخت انبار غله','هزینه ۱۲۰ طلا، ۶۰ چوب · ۳ روز','granary','＋')+btn('ساخت مدرسه','هزینه ۱۸۰ طلا، ۸۰ سنگ · ۵ روز','school','＋')+btn('بهبود راه‌ها','هزینه ۱۴۰ طلا، ۷۰ سنگ · ۴ روز','road','＋')+btn('کارگاه تولیدی','هزینه ۱۶۰ طلا، ۵۰ چوب · ۴ روز','workshop','＋')+btn('برگزاری جشن عمومی','هزینه ۹۰ طلا · افزایش رضایت','festival','＋')+btn('سرشماری سراسری','هزینه ۷۰ طلا · ۳ روز','census','＋')+'</div><div id="orders" class="mutedline">'+ordersHTML()+'</div>');
  }
  if(S.tab==='economy'){
